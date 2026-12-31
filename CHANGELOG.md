@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [188f397] - 2026-12-31 12:26:49 IST
+
+- **Progression**: `041a69e` --> `0d379b1` --> `188f397`
+- **Old Commit Hash**: `041a69e` (changelog commit: `0d379b1`)
+- **New Commit Hash**: `188f397`
+- **Timestamp (IST)**: `2026-12-31 12:26:49 IST`
+- **Commit Message**: `chore(structure): organize Askora lib into screens, models, widgets, services, and database`
+
+### Progression Summary
+Phase 2 prompt: folder structure - organize the project into screens, models, widgets, services and database folders.
+Added lib/database/ with local_database.dart and barrel exports across screens/, models/, widgets/, services/, and database/.
+Added reusable OfflineBadge widget and AskoraService stub, and updated app.dart and home_screen.dart imports.
+Updated Source-Code/README.md, README.md, and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [041a69e] - 2026-12-31 12:24:03 IST
 
 - **Progression**: `5581d78` --> `041a69e`
