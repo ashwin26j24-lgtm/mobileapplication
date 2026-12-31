@@ -9,10 +9,12 @@ class HomeScreen extends StatelessWidget {
   const HomeScreen({
     super.key,
     required this.onExplore,
+    this.onPractice,
     this.currentUser,
   });
 
   final VoidCallback onExplore;
+  final VoidCallback? onPractice;
   final UserAccount? currentUser;
 
   @override
@@ -76,14 +78,30 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                FilledButton.icon(
-                  onPressed: onExplore,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.white,
-                    foregroundColor: AppColors.indigoDark,
-                  ),
-                  icon: const Icon(Icons.explore_rounded),
-                  label: const Text('Get started'),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: onExplore,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.white,
+                        foregroundColor: AppColors.indigoDark,
+                      ),
+                      icon: const Icon(Icons.menu_book_rounded),
+                      label: const Text('Start learning'),
+                    ),
+                    if (onPractice != null)
+                      OutlinedButton.icon(
+                        onPressed: onPractice,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.white,
+                          side: const BorderSide(color: AppColors.white),
+                        ),
+                        icon: const Icon(Icons.forum_outlined),
+                        label: const Text('Open practice'),
+                      ),
+                  ],
                 ),
               ],
             ),

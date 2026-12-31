@@ -91,11 +91,13 @@ class _AskoraAppState extends State<AskoraApp> {
     final destinations = <Widget>[
       HomeScreen(
         onExplore: () => setState(() => _selectedIndex = 1),
+        onPractice: () => setState(() => _selectedIndex = 2),
         currentUser: _currentUser,
       ),
-      const ExploreScreen(),
-      const SavedScreen(),
-      AboutScreen(
+      const LearnScreen(),
+      const PracticeScreen(),
+      const ProgressScreen(),
+      ProfileScreen(
         currentUser: _currentUser,
         onSignOut: _handleSignOut,
       ),
@@ -106,6 +108,7 @@ class _AskoraAppState extends State<AskoraApp> {
       body: IndexedStack(index: _selectedIndex, children: destinations),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
+        labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
         destinations: const [
           NavigationDestination(
@@ -114,19 +117,24 @@ class _AskoraAppState extends State<AskoraApp> {
             label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.explore_outlined),
-            selectedIcon: Icon(Icons.explore),
-            label: 'Explore',
+            icon: Icon(Icons.menu_book_outlined),
+            selectedIcon: Icon(Icons.menu_book),
+            label: 'Learn',
           ),
           NavigationDestination(
-            icon: Icon(Icons.bookmark_border),
-            selectedIcon: Icon(Icons.bookmark),
-            label: 'Saved',
+            icon: Icon(Icons.forum_outlined),
+            selectedIcon: Icon(Icons.forum),
+            label: 'Practice',
           ),
           NavigationDestination(
-            icon: Icon(Icons.info_outline),
-            selectedIcon: Icon(Icons.info),
-            label: 'About',
+            icon: Icon(Icons.insights_outlined),
+            selectedIcon: Icon(Icons.insights),
+            label: 'Progress',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
       ),

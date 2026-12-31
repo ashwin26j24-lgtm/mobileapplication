@@ -37,7 +37,7 @@ void main() {
     expect(find.text('Continue as Guest'), findsOneWidget);
   });
 
-  testWidgets('Guest access enters Askora app shell', (tester) async {
+  testWidgets('Guest access enters five-tab Askora shell', (tester) async {
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: true),
     );
@@ -47,19 +47,33 @@ void main() {
 
     expect(find.text('Welcome, Guest User'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('About'), findsOneWidget);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Practice'), findsOneWidget);
+    expect(find.text('Progress'), findsOneWidget);
+    expect(find.text('Profile'), findsOneWidget);
   });
 
-  testWidgets('Askora app shell renders navigation directly', (tester) async {
+  testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
+
     expect(find.text('Askora'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Explore'), findsOneWidget);
-    expect(find.text('Saved'), findsOneWidget);
-    expect(find.text('About'), findsOneWidget);
+
+    await tester.tap(find.text('Learn'));
+    await tester.pumpAndSettle();
+    expect(find.text('Offline Learning Hub'), findsOneWidget);
+
+    await tester.tap(find.text('Practice'));
+    await tester.pumpAndSettle();
+    expect(find.text('Communication Practice'), findsOneWidget);
+
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your Progress'), findsOneWidget);
+
+    await tester.tap(find.text('Profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Offline-first design'), findsOneWidget);
   });
 }

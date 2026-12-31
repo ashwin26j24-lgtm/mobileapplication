@@ -10,7 +10,7 @@ lib/
 ├── app.dart            # Root MaterialApp and bottom navigation shell
 ├── core/               # App constants and shared configuration
 ├── theme/              # Material 3 light & dark themes
-├── screens/            # UI screens (Home, Explore, Saved, About)
+├── screens/            # UI screens (Home, Learn, Practice, Progress, Profile, etc.)
 ├── models/             # Domain data models
 ├── widgets/            # Reusable UI components (e.g., OfflineBadge)
 ├── services/           # Offline services and app logic
