@@ -1,10 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
-import 'screens/about_screen.dart';
-import 'screens/explore_screen.dart';
-import 'screens/home_screen.dart';
-import 'screens/saved_screen.dart';
+import 'screens/screens.dart';
 import 'theme/app_theme.dart';
 
 class AskoraApp extends StatefulWidget {

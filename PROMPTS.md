@@ -6,3 +6,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | Phase | Prompt | Status | Notes |
 | --- | --- | --- | --- |
 | 1 | Phase 1 - project setup: create Askora as an offline Android application using Flutter and Dart | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 2 | Phase 2 - folder structure: organize the project into `screens`, `models`, `widgets`, `services`, and `database` folders | Completed | See `CHANGELOG.md` for commit progression hashes |

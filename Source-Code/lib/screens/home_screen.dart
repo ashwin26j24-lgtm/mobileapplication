@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.onExplore});
@@ -25,7 +26,9 @@ class HomeScreen extends StatelessWidget {
             AppConstants.tagline,
             style: textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          const OfflineBadge(),
+          const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
