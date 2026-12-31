@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6f199fc] - 2026-12-31 12:35:11 IST
+
+- **Progression**: `071aca2` --> `50d28ab` --> `6f199fc`
+- **Old Commit Hash**: `071aca2` (changelog commit: `50d28ab`)
+- **New Commit Hash**: `6f199fc`
+- **Timestamp (IST)**: `2026-12-31 12:35:11 IST`
+- **Commit Message**: `feat(onboarding): add 3-screen swipeable Askora onboarding with persistence`
+
+### Progression Summary
+Phase 5 prompt: onboarding - introduce learning materials, communication practice, and progress tracking through three swipeable screens.
+Added OnboardingItem model and SharedPreferences-backed PreferencesService.
+Created 3-screen swipeable OnboardingScreen with animated indicators, Skip, Next, and Get Started controls.
+Wired SplashScreen -> OnboardingScreen -> MainShell flow in app.dart, updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [071aca2] - 2026-12-31 12:30:55 IST
 
 - **Progression**: `5ce806a` --> `d3e3726` --> `071aca2`
