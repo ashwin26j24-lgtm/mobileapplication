@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [610b04e] - 2026-12-31 12:53:23 IST
+
+- **Progression**: `64879cf` --> `85eff5f` --> `610b04e`
+- **Old Commit Hash**: `64879cf` (changelog commit: `85eff5f`)
+- **New Commit Hash**: `610b04e`
+- **Timestamp (IST)**: `2026-12-31 12:53:23 IST`
+- **Commit Message**: `feat(practice): add question formation guide, examples, and exercises`
+
+### Progression Summary
+Phase 12 prompt: question formation - teach users how to form English questions with examples and exercises.
+Added QuestionPattern, QuestionExample, and QuestionExercise models in lib/models/.
+Created QuestionFormationService with 4 core patterns and 6 interactive exercises.
+Added QuestionFormationScreen, wired into PracticeScreen, and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [64879cf] - 2026-12-31 12:51:12 IST
 
 - **Progression**: `3f46095` --> `a4f66e1` --> `64879cf`
