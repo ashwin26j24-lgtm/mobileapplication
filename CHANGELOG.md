@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [163f27e] - 2026-12-31 13:05:46 IST
+
+- **Progression**: `6ff3df6` --> `51052db` --> `163f27e`
+- **Old Commit Hash**: `6ff3df6` (changelog commit: `51052db`)
+- **New Commit Hash**: `163f27e`
+- **Timestamp (IST)**: `2026-12-31 13:05:46 IST`
+- **Commit Message**: `feat(checklist): add interactive offline learning checklist for lessons and activities`
+
+### Progression Summary
+Phase 18 prompt: learning checklist - add interactive checklists to track completed lessons and activities.
+Added ChecklistKind and ChecklistItem models plus SharedPreferences-backed ChecklistService (14 items).
+Built LearningChecklistScreen with live progress bar, All/Lessons/Activities filters, and reset action.
+Wired into ProgressScreen and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [6ff3df6] - 2026-12-31 13:04:33 IST
 
 - **Progression**: `269b9de` --> `f014924` --> `6ff3df6`
