@@ -2,6 +2,7 @@
 library;
 
 export 'daily_activity.dart';
+export 'learning_category.dart';
 export 'learning_progress_summary.dart';
 export 'onboarding_item.dart';
 export 'recent_topic.dart';

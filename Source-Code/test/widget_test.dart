@@ -1,9 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:askora/app.dart';
+import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('LearningCategoryService organizes English materials into 8 categories', () {
+    const service = LearningCategoryService();
+    expect(service.getAll().length, 8);
+    expect(service.filter(query: 'emails').single.id, 'writing');
+    expect(service.filter(level: 'Beginner').length, 2);
+  });
   testWidgets('Askora splash screen transitions to onboarding', (tester) async {
     await tester.pumpWidget(const AskoraApp(showOnboarding: true, showAuth: true));
 
@@ -80,7 +87,8 @@ void main() {
 
     await tester.tap(find.text('Learn'));
     await tester.pumpAndSettle();
-    expect(find.text('Offline Learning Hub'), findsOneWidget);
+    expect(find.text('English Learning Categories'), findsOneWidget);
+    expect(find.text('Grammar Essentials'), findsOneWidget);
 
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
