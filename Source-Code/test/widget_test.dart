@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:askora/app.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_category_service.dart';
+import 'package:askora/services/phone_scenario_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
@@ -11,6 +12,16 @@ void main() {
     expect(service.getAll().length, 8);
     expect(service.filter(query: 'emails').single.id, 'writing');
     expect(service.filter(level: 'Beginner').length, 2);
+  });
+
+  test('PhoneScenarioService includes examples and practice steps', () {
+    const service = PhoneScenarioService();
+    final scenarios = service.getAll();
+    expect(scenarios.length, 4);
+    for (final scenario in scenarios) {
+      expect(scenario.exampleDialogue, isNotEmpty);
+      expect(scenario.practiceSteps, isNotEmpty);
+    }
   });
 
   test('CommunicationLessonService covers every category with examples and phrases', () {
@@ -106,6 +117,7 @@ void main() {
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.text('Communication Practice'), findsOneWidget);
+    expect(find.text('Telephone Conversations'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();

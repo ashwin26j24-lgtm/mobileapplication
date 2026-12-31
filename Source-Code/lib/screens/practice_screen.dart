@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
+import 'telephone_conversations_screen.dart';
 
-/// Communication practice tab for Askora.
+/// Communication practice tab featuring practical offline modules.
 class PracticeScreen extends StatelessWidget {
   const PracticeScreen({super.key});
 
@@ -17,30 +19,114 @@ class PracticeScreen extends StatelessWidget {
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
-          AskoraCard(
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.indigo, AppColors.indigoDark],
+              ),
+              borderRadius: BorderRadius.circular(20),
+            ),
             child: Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  decoration: BoxDecoration(
-                    color: colors.secondaryContainer,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Icon(Icons.forum_rounded, color: colors.secondary),
+                const Icon(
+                  Icons.forum_rounded,
+                  color: AppColors.tealLight,
+                  size: 34,
                 ),
-                const SizedBox(width: AppSpacing.md),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Communication Practice', style: textTheme.titleMedium),
-                      const SizedBox(height: 4),
+                      const Text(
+                        'Communication Practice',
+                        style: TextStyle(
+                          color: AppColors.white,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
                       Text(
-                        'Guided speaking prompts and Q&A drills will appear here.',
-                        style: textTheme.bodySmall,
+                        'Build real-world speaking confidence with offline drills.',
+                        style: TextStyle(
+                          color: AppColors.white.withValues(alpha: 0.82),
+                          fontSize: 13,
+                        ),
                       ),
                     ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const TelephoneConversationsScreen(),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: colors.secondaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.phone_in_talk_rounded,
+                        color: colors.secondary,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Telephone Conversations',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            '${PhoneScenarioService.scenarios.length} practical call dialogues with interactive response drills.',
+                            style: textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AskoraCard(
+            child: Row(
+              children: [
+                Icon(Icons.auto_awesome_outlined, color: colors.tertiary),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'More interactive conversation modules will be added in upcoming phases.',
+                    style: textTheme.bodySmall,
                   ),
                 ),
               ],
