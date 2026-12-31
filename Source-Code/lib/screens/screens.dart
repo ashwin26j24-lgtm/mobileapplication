@@ -9,6 +9,7 @@ export 'phone_practice_screen.dart';
 export 'practice_screen.dart';
 export 'profile_screen.dart';
 export 'progress_screen.dart';
+export 'question_formation_screen.dart';
 export 'saved_screen.dart';
 export 'splash_screen.dart';
 export 'telephone_conversations_screen.dart';

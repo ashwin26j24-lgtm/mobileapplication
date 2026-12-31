@@ -16,3 +16,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 9 | Phase 9 - learning categories: organize English learning materials into different categories | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 10 | Phase 10 - communication guides: provide communication lessons with explanation, examples, and useful phrases | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 11 | Phase 11 - telephone conversations: add practical telephone conversation examples and interactive practice | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 12 | Phase 12 - question formation: teach users how to form English questions with examples and exercises | Completed | See `CHANGELOG.md` for commit progression hashes |

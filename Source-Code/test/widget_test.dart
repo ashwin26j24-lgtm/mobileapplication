@@ -4,9 +4,15 @@ import 'package:askora/app.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/services/phone_scenario_service.dart';
+import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('QuestionFormationService provides patterns and exercises', () {
+    const service = QuestionFormationService();
+    expect(service.getPatterns().length, 4);
+    expect(service.getExercises().length, 6);
+  });
   test('LearningCategoryService organizes English materials into 8 categories', () {
     const service = LearningCategoryService();
     expect(service.getAll().length, 8);
@@ -118,6 +124,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Communication Practice'), findsOneWidget);
     expect(find.text('Telephone Conversations'), findsOneWidget);
+    expect(find.text('Question Formation'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();

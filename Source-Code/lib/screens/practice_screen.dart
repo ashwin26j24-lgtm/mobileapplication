@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
+import 'question_formation_screen.dart';
 import 'telephone_conversations_screen.dart';
 
 /// Communication practice tab featuring practical offline modules.
@@ -103,6 +104,60 @@ class PracticeScreen extends StatelessWidget {
                           const SizedBox(height: 3),
                           Text(
                             '${PhoneScenarioService.scenarios.length} practical call dialogues with interactive response drills.',
+                            style: textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const QuestionFormationScreen(),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: colors.primaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.help_outline_rounded,
+                        color: colors.primary,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Question Formation',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            '${QuestionFormationService.patterns.length} patterns and ${QuestionFormationService.exercises.length} interactive exercises.',
                             style: textTheme.bodySmall,
                           ),
                         ],
