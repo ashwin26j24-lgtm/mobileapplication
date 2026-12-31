@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c918044] - 2026-12-31 12:58:15 IST
+
+- **Progression**: `5934673` --> `d7929d5` --> `c918044`
+- **Old Commit Hash**: `5934673` (changelog commit: `d7929d5`)
+- **New Commit Hash**: `c918044`
+- **Timestamp (IST)**: `2026-12-31 12:58:15 IST`
+- **Commit Message**: `feat(activities): add fill-in-the-blanks, multiple choice, matching, and sentence correction`
+
+### Progression Summary
+Phase 14 prompt: learning activities - add fill-in-the-blanks, multiple choice, matching and sentence correction activities.
+Added ActivityType and activity models plus LearningActivityService with four offline exercise banks.
+Built LearningActivitiesScreen hub and interactive ActivityRunnerScreen for all four modes.
+Wired into PracticeScreen and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [5934673] - 2026-12-31 12:55:32 IST
 
 - **Progression**: `610b04e` --> `fc81c0a` --> `5934673`
