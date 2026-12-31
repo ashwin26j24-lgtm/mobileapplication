@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [64879cf] - 2026-12-31 12:51:12 IST
+
+- **Progression**: `3f46095` --> `a4f66e1` --> `64879cf`
+- **Old Commit Hash**: `3f46095` (changelog commit: `a4f66e1`)
+- **New Commit Hash**: `64879cf`
+- **Timestamp (IST)**: `2026-12-31 12:51:12 IST`
+- **Commit Message**: `feat(practice): add telephone conversation examples and interactive drills`
+
+### Progression Summary
+Phase 11 prompt: telephone conversations - add practical telephone conversation examples and interactive practice.
+Added PhoneScenario, DialogueLine, and PhonePracticeStep models plus PhoneScenarioService with 4 call scenarios.
+Built TelephoneConversationsScreen and PhonePracticeScreen with Example dialogue view and interactive Practice mode.
+Wired Telephone Conversations into PracticeScreen and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [3f46095] - 2026-12-31 12:48:27 IST
 
 - **Progression**: `1c864b0` --> `f1ea15a` --> `3f46095`
