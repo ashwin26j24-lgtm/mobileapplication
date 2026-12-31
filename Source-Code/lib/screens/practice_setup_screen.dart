@@ -22,7 +22,7 @@ class PracticeSetupScreen extends StatefulWidget {
 class _PracticeSetupScreenState extends State<PracticeSetupScreen> {
   String _selectedTopicId = 'all';
   DifficultyLevel _selectedDifficulty = DifficultyLevel.beginner;
-  int _selectedCount = 4;
+  int _selectedCount = 5;
 
   void _startSession() {
     final config = PracticeConfig(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../database/database.dart';
 import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
@@ -106,7 +107,7 @@ class PracticeScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 3),
                           Text(
-                            'Pick your topic, difficulty level, and session length.',
+                            'Pick topic, difficulty, and length from ${QuestionsDatabase.count} offline questions.',
                             style: textTheme.bodySmall,
                           ),
                         ],

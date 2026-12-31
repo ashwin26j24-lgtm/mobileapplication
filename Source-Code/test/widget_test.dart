@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:askora/app.dart';
+import 'package:askora/database/questions_database.dart';
 import 'package:askora/models/practice_session.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
@@ -12,6 +13,16 @@ import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('QuestionsDatabase stores 100+ unique valid questions with explanations', () {
+    expect(QuestionsDatabase.count, greaterThanOrEqualTo(100));
+    final ids = <String>{};
+    for (final q in QuestionsDatabase.all) {
+      expect(ids.add(q.id), isTrue, reason: 'Duplicate id: ${q.id}');
+      expect(q.options.length, greaterThanOrEqualTo(2));
+      expect(q.correctIndex, inInclusiveRange(0, q.options.length - 1));
+      expect(q.explanation.trim(), isNotEmpty);
+    }
+  });
   test('PracticeBankService builds filtered sessions by topic and difficulty', () {
     const bank = PracticeBankService();
     final session = bank.buildSession(
