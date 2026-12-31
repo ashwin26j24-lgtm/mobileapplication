@@ -2,17 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
 import '../models/models.dart';
+import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 
 /// User profile and settings tab supporting profile editing, theme switching,
-/// logout, and confirmed learning progress reset.
+/// language switching, logout, and confirmed learning progress reset.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({
     super.key,
     this.currentUser,
     this.themeMode = ThemeMode.system,
+    this.language = AppLanguage.english,
     this.onThemeModeChanged,
+    this.onLanguageChanged,
     this.onEditProfileName,
     this.onResetProgress,
     this.onSignOut,
@@ -20,7 +23,9 @@ class ProfileScreen extends StatelessWidget {
 
   final UserAccount? currentUser;
   final ThemeMode themeMode;
+  final AppLanguage language;
   final ValueChanged<ThemeMode>? onThemeModeChanged;
+  final ValueChanged<AppLanguage>? onLanguageChanged;
   final ValueChanged<String>? onEditProfileName;
   final Future<void> Function()? onResetProgress;
   final VoidCallback? onSignOut;
@@ -124,7 +129,7 @@ class ProfileScreen extends StatelessWidget {
     final isGuest = currentUser?.isGuest ?? true;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Profile')),
+      appBar: AppBar(title: Text(LocalizationService.tr(language, 'tab_profile'))),
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
@@ -170,7 +175,43 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Theme Settings', style: textTheme.titleMedium),
+          Text(
+            LocalizationService.tr(language, 'language_settings'),
+            style: textTheme.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AskoraCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  LocalizationService.tr(language, 'language_hint'),
+                  style: textTheme.bodySmall,
+                ),
+                const SizedBox(height: 12),
+                SegmentedButton<AppLanguage>(
+                  segments: AppLanguage.values
+                      .map(
+                        (lang) => ButtonSegment<AppLanguage>(
+                          value: lang,
+                          icon: const Icon(Icons.translate_rounded),
+                          label: Text(lang.nativeName),
+                        ),
+                      )
+                      .toList(),
+                  selected: {language},
+                  onSelectionChanged: onLanguageChanged == null
+                      ? null
+                      : (selection) => onLanguageChanged!(selection.first),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            LocalizationService.tr(language, 'theme_settings'),
+            style: textTheme.titleMedium,
+          ),
           const SizedBox(height: AppSpacing.sm),
           AskoraCard(
             child: Column(
@@ -208,7 +249,10 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('App Information', style: textTheme.titleMedium),
+          Text(
+            LocalizationService.tr(language, 'app_info'),
+            style: textTheme.titleMedium,
+          ),
           const SizedBox(height: AppSpacing.sm),
           Card(
             child: ListTile(
@@ -228,7 +272,10 @@ class ProfileScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('Account & Data', style: textTheme.titleMedium),
+          Text(
+            LocalizationService.tr(language, 'account_data'),
+            style: textTheme.titleMedium,
+          ),
           const SizedBox(height: AppSpacing.sm),
           if (onResetProgress != null) ...[
             SizedBox(
@@ -240,7 +287,9 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 onPressed: () => _confirmResetProgress(context),
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('Reset Learning Progress'),
+                label: Text(
+                  LocalizationService.tr(language, 'reset_progress'),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -251,7 +300,12 @@ class ProfileScreen extends StatelessWidget {
               child: FilledButton.icon(
                 onPressed: onSignOut,
                 icon: const Icon(Icons.logout_rounded),
-                label: Text(isGuest ? 'Exit Guest Session' : 'Sign Out'),
+                label: Text(
+                  LocalizationService.tr(
+                    language,
+                    isGuest ? 'exit_guest' : 'sign_out',
+                  ),
+                ),
               ),
             ),
         ],

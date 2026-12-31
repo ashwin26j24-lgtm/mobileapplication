@@ -11,12 +11,16 @@ class LearningCategoryCard extends StatelessWidget {
     required this.onTap,
     this.isBookmarked = false,
     this.onToggleBookmark,
+    this.secondaryTitle,
+    this.secondaryNote,
   });
 
   final LearningCategory category;
   final VoidCallback onTap;
   final bool isBookmarked;
   final VoidCallback? onToggleBookmark;
+  final String? secondaryTitle;
+  final String? secondaryNote;
 
   @override
   Widget build(BuildContext context) {
@@ -64,9 +68,16 @@ class LearningCategoryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(category.title, style: textTheme.titleSmall),
+                    if (secondaryTitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        secondaryTitle!,
+                        style: textTheme.labelMedium?.copyWith(color: accent),
+                      ),
+                    ],
                     const SizedBox(height: 3),
                     Text(
-                      category.subtitle,
+                      secondaryNote ?? category.subtitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: textTheme.bodySmall,

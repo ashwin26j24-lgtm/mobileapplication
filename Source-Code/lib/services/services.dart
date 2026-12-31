@@ -6,6 +6,7 @@ export 'checklist_service.dart';
 export 'communication_lesson_service.dart';
 export 'learning_activity_service.dart';
 export 'learning_category_service.dart';
+export 'localization_service.dart';
 export 'password_hasher.dart';
 export 'phone_scenario_service.dart';
 export 'practice_bank_service.dart';

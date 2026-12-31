@@ -2,6 +2,7 @@
 library;
 
 export 'achievement_badge.dart';
+export 'app_language.dart';
 export 'checklist_item.dart';
 export 'communication_lesson.dart';
 export 'daily_activity.dart';

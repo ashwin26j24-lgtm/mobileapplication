@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:askora/app.dart';
 import 'package:askora/database/questions_database.dart';
+import 'package:askora/models/app_language.dart';
 import 'package:askora/models/practice_record.dart';
 import 'package:askora/models/practice_session.dart';
 import 'package:askora/screens/learning_checklist_screen.dart';
@@ -10,6 +11,7 @@ import 'package:askora/screens/practice_session_screen.dart';
 import 'package:askora/screens/progress_screen.dart';
 import 'package:askora/screens/saved_screen.dart';
 import 'package:askora/services/achievement_service.dart';
+import 'package:askora/services/localization_service.dart';
 import 'package:askora/services/progress_service.dart';
 import 'package:askora/services/checklist_service.dart';
 import 'package:askora/services/communication_lesson_service.dart';
@@ -288,6 +290,12 @@ void main() {
       now: now,
     );
     expect(badges.where((b) => b.isUnlocked).length, 6);
+  });
+
+  test('LocalizationService provides English and Tamil strings and notes', () {
+    expect(LocalizationService.tr(AppLanguage.english, 'tab_learn'), 'Learn');
+    expect(LocalizationService.tr(AppLanguage.tamil, 'tab_learn'), 'கற்றல்');
+    expect(LocalizationService.categoryTamilFor('grammar')?.titleTa, isNotEmpty);
   });
 
   testWidgets('Five navigation tabs switch screens', (tester) async {

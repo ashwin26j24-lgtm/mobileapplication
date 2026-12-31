@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/models.dart';
+
 /// Offline key-value preferences wrapper for Askora.
 class PreferencesService {
   const PreferencesService();
 
   static const String _onboardingCompleteKey = 'askora_onboarding_complete';
   static const String _themeModeKey = 'askora_theme_mode_v1';
+  static const String _languageKey = 'askora_language_v1';
 
   Future<bool> hasCompletedOnboarding() async {
     try {
@@ -52,6 +55,24 @@ class PreferencesService {
         ThemeMode.system => 'system',
       };
       await prefs.setString(_themeModeKey, value);
+    } catch (_) {
+      // Ignore storage errors when no platform plugin channel is active.
+    }
+  }
+
+  Future<AppLanguage> loadLanguage() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      return AppLanguage.fromCode(prefs.getString(_languageKey));
+    } catch (_) {
+      return AppLanguage.english;
+    }
+  }
+
+  Future<void> saveLanguage(AppLanguage language) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_languageKey, language.code);
     } catch (_) {
       // Ignore storage errors when no platform plugin channel is active.
     }

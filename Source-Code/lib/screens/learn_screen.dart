@@ -14,11 +14,13 @@ class LearnScreen extends StatefulWidget {
     this.categoryService = const LearningCategoryService(),
     this.lessonService = const CommunicationLessonService(),
     this.bookmarkService = const BookmarkService(),
+    this.language = AppLanguage.english,
   });
 
   final LearningCategoryService categoryService;
   final CommunicationLessonService lessonService;
   final BookmarkService bookmarkService;
+  final AppLanguage language;
 
   @override
   State<LearnScreen> createState() => _LearnScreenState();
@@ -120,7 +122,7 @@ class _LearnScreenState extends State<LearnScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Learn'),
+        title: Text(LocalizationService.tr(widget.language, 'tab_learn')),
         actions: [
           IconButton(
             tooltip: 'Saved bookmarks (${_bookmarkedIds.length})',
@@ -158,9 +160,12 @@ class _LearnScreenState extends State<LearnScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'English Learning Categories',
-                        style: TextStyle(
+                      Text(
+                        LocalizationService.tr(
+                          widget.language,
+                          'learn_banner_title',
+                        ),
+                        style: const TextStyle(
                           color: AppColors.white,
                           fontSize: 17,
                           fontWeight: FontWeight.w800,
@@ -233,17 +238,22 @@ class _LearnScreenState extends State<LearnScreen> {
               ),
             )
           else
-            ...filtered.map(
-              (category) => Padding(
+            ...filtered.map((category) {
+              final ta = widget.language == AppLanguage.tamil
+                  ? LocalizationService.categoryTamilFor(category.id)
+                  : null;
+              return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: LearningCategoryCard(
                   category: category,
                   isBookmarked: _bookmarkedIds.contains(category.id),
+                  secondaryTitle: ta?.titleTa,
+                  secondaryNote: ta?.noteTa,
                   onToggleBookmark: () => _toggleBookmark(category.id),
                   onTap: () => _openCategoryLesson(category),
                 ),
-              ),
-            ),
+              );
+            }),
         ],
       ),
     );

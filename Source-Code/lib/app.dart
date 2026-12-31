@@ -32,6 +32,7 @@ class AskoraApp extends StatefulWidget {
 
 class _AskoraAppState extends State<AskoraApp> {
   ThemeMode _themeMode = ThemeMode.system;
+  AppLanguage _language = AppLanguage.english;
   late bool _showSplash;
   late bool _showOnboarding;
   late bool _showAuth;
@@ -49,6 +50,7 @@ class _AskoraAppState extends State<AskoraApp> {
 
   Future<void> _loadInitialState() async {
     final savedTheme = await widget.preferencesService.loadThemeMode();
+    final savedLanguage = await widget.preferencesService.loadLanguage();
     final completedOnboarding = widget.showOnboarding == null
         ? await widget.preferencesService.hasCompletedOnboarding()
         : !_showOnboarding;
@@ -58,6 +60,7 @@ class _AskoraAppState extends State<AskoraApp> {
     if (!mounted) return;
     setState(() {
       _themeMode = savedTheme;
+      _language = savedLanguage;
       if (widget.showOnboarding == null) {
         _showOnboarding = !completedOnboarding;
       }
@@ -71,6 +74,11 @@ class _AskoraAppState extends State<AskoraApp> {
   void _changeThemeMode(ThemeMode mode) {
     setState(() => _themeMode = mode);
     widget.preferencesService.saveThemeMode(mode);
+  }
+
+  void _changeLanguage(AppLanguage language) {
+    setState(() => _language = language);
+    widget.preferencesService.saveLanguage(language);
   }
 
   Future<void> _updateProfileName(String newName) async {
@@ -121,13 +129,15 @@ class _AskoraAppState extends State<AskoraApp> {
         onOpenProfile: () => setState(() => _selectedIndex = 4),
         currentUser: _currentUser,
       ),
-      const LearnScreen(),
+      LearnScreen(language: _language),
       const PracticeScreen(),
       const ProgressScreen(),
       ProfileScreen(
         currentUser: _currentUser,
         themeMode: _themeMode,
+        language: _language,
         onThemeModeChanged: _changeThemeMode,
+        onLanguageChanged: _changeLanguage,
         onEditProfileName: _updateProfileName,
         onResetProgress: _resetLearningProgress,
         onSignOut: _handleSignOut,
@@ -141,31 +151,31 @@ class _AskoraAppState extends State<AskoraApp> {
         selectedIndex: _selectedIndex,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: LocalizationService.tr(_language, 'tab_home'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.menu_book_outlined),
-            selectedIcon: Icon(Icons.menu_book),
-            label: 'Learn',
+            icon: const Icon(Icons.menu_book_outlined),
+            selectedIcon: const Icon(Icons.menu_book),
+            label: LocalizationService.tr(_language, 'tab_learn'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.forum_outlined),
-            selectedIcon: Icon(Icons.forum),
-            label: 'Practice',
+            icon: const Icon(Icons.forum_outlined),
+            selectedIcon: const Icon(Icons.forum),
+            label: LocalizationService.tr(_language, 'tab_practice'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.insights_outlined),
-            selectedIcon: Icon(Icons.insights),
-            label: 'Progress',
+            icon: const Icon(Icons.insights_outlined),
+            selectedIcon: const Icon(Icons.insights),
+            label: LocalizationService.tr(_language, 'tab_progress'),
           ),
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: LocalizationService.tr(_language, 'tab_profile'),
           ),
         ],
       ),
