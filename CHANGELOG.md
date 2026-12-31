@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1879277] - 2026-12-31 13:12:19 IST
+
+- **Progression**: `4ab553b` --> `6730eb7` --> `1879277`
+- **Old Commit Hash**: `4ab553b` (changelog commit: `6730eb7`)
+- **New Commit Hash**: `1879277`
+- **Timestamp (IST)**: `2026-12-31 13:12:19 IST`
+- **Commit Message**: `feat(i18n): add English and Tamil language support for UI and learning content`
+
+### Progression Summary
+Phase 23 prompt: language support - add English and Tamil language options for the interface and learning content.
+Added AppLanguage enum and offline LocalizationService with English/Tamil UI labels and Tamil category notes.
+Persisted selected language in PreferencesService and added English/தமிழ் toggle in ProfileScreen.
+Wired live translations into bottom navigation, ProfileScreen, LearnScreen, and LearningCategoryCard; updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [4ab553b] - 2026-12-31 13:11:01 IST
 
 - **Progression**: `17f9882` --> `88af51b` --> `4ab553b`
