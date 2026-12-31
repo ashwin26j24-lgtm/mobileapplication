@@ -3,7 +3,7 @@
 > **Platform:** Android (Flutter & Dart, Offline-First)  
 > **Package ID:** `com.example.askora`  
 > **Version:** `1.0.0`  
-> **Status:** In Progress (Phase 4 of 25)
+> **Status:** In Progress (Phase 5 of 25)
 
 ---
 

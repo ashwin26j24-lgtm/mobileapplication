@@ -2,12 +2,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
 import 'screens/screens.dart';
+import 'services/services.dart';
 import 'theme/theme.dart';
 
 class AskoraApp extends StatefulWidget {
-  const AskoraApp({super.key, this.showSplash = true});
+  const AskoraApp({
+    super.key,
+    this.showSplash = true,
+    this.showOnboarding,
+    this.preferencesService = const PreferencesService(),
+  });
 
   final bool showSplash;
+  final bool? showOnboarding;
+  final PreferencesService preferencesService;
 
   @override
   State<AskoraApp> createState() => _AskoraAppState();
@@ -16,12 +24,28 @@ class AskoraApp extends StatefulWidget {
 class _AskoraAppState extends State<AskoraApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   late bool _showSplash;
+  late bool _showOnboarding;
   int _selectedIndex = 0;
 
   @override
   void initState() {
     super.initState();
     _showSplash = widget.showSplash;
+    _showOnboarding = widget.showOnboarding ?? true;
+    if (widget.showOnboarding == null) {
+      _loadOnboardingStatus();
+    }
+  }
+
+  Future<void> _loadOnboardingStatus() async {
+    final completed = await widget.preferencesService.hasCompletedOnboarding();
+    if (!mounted) return;
+    setState(() => _showOnboarding = !completed);
+  }
+
+  void _finishOnboarding() {
+    setState(() => _showOnboarding = false);
+    widget.preferencesService.setOnboardingCompleted(true);
   }
 
   Widget _buildMainShell() {
@@ -64,6 +88,22 @@ class _AskoraAppState extends State<AskoraApp> {
     );
   }
 
+  Widget _buildActiveScreen() {
+    if (_showSplash) {
+      return SplashScreen(
+        key: const ValueKey('splash-screen'),
+        onFinished: () => setState(() => _showSplash = false),
+      );
+    }
+    if (_showOnboarding) {
+      return OnboardingScreen(
+        key: const ValueKey('onboarding-screen'),
+        onFinished: _finishOnboarding,
+      );
+    }
+    return _buildMainShell();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -74,12 +114,7 @@ class _AskoraAppState extends State<AskoraApp> {
       themeMode: _themeMode,
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 350),
-        child: _showSplash
-            ? SplashScreen(
-                key: const ValueKey('splash-screen'),
-                onFinished: () => setState(() => _showSplash = false),
-              )
-            : _buildMainShell(),
+        child: _buildActiveScreen(),
       ),
     );
   }
