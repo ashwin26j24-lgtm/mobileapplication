@@ -12,3 +12,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 5 | Phase 5 - onboarding: introduce learning materials, communication practice, and progress tracking through three swipeable screens | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 6 | Phase 6 - login and registration: add local user registration, login, and guest access | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 7 | Phase 7 - navigation: add five tabs for Home, Learn, Practice, Progress, and Profile | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 8 | Phase 8 - home dashboard: display a welcome message, daily activities, recent topics, learning progress, and profile | Completed | See `CHANGELOG.md` for commit progression hashes |

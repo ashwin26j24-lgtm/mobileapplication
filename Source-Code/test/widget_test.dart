@@ -53,6 +53,24 @@ void main() {
     expect(find.text('Profile'), findsOneWidget);
   });
 
+  testWidgets(
+      'Home dashboard displays welcome, daily activities, progress, and recent topics',
+      (tester) async {
+    await tester.pumpWidget(
+      const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
+    );
+
+    expect(find.text('Learning Progress'), findsOneWidget);
+    expect(find.text('Daily Activities'), findsOneWidget);
+    expect(find.text('Quick Concept Read'), findsOneWidget);
+    expect(find.text('Recent Topics'), findsOneWidget);
+    expect(find.text('No recent topics yet'), findsOneWidget);
+
+    await tester.tap(find.text('Quick Concept Read'));
+    await tester.pumpAndSettle();
+    expect(find.text('1/3'), findsOneWidget);
+  });
+
   testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),

@@ -92,6 +92,8 @@ class _AskoraAppState extends State<AskoraApp> {
       HomeScreen(
         onExplore: () => setState(() => _selectedIndex = 1),
         onPractice: () => setState(() => _selectedIndex = 2),
+        onOpenProgress: () => setState(() => _selectedIndex = 3),
+        onOpenProfile: () => setState(() => _selectedIndex = 4),
         currentUser: _currentUser,
       ),
       const LearnScreen(),
