@@ -3,7 +3,7 @@
 > **Platform:** Android (Flutter & Dart, Offline-First)  
 > **Package ID:** `com.example.askora`  
 > **Version:** `1.0.0`  
-> **Status:** In Progress (Phase 2 of 25)
+> **Status:** In Progress (Phase 3 of 25)
 
 ---
 
@@ -18,7 +18,7 @@
 | Category | Technology / Tool |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`material_ui`, light/dark themes) |
+| **UI & Design** | Material 3 (`material_ui`, indigo/teal design system, custom typography & spacing tokens) |
 | **Local Storage** | `shared_preferences` |
 | **Testing & Quality** | `flutter_test`, `flutter analyze` |
 | **Version Control** | Git, GitHub (2 commits per step: change + changelog) |

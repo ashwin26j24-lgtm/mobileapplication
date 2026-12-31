@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/app_constants.dart';
+import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,51 +16,93 @@ class HomeScreen extends StatelessWidget {
 
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        padding: AppSpacing.screenPadding,
         children: [
-          Text(
-            AppConstants.appName,
-            style: textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(AppConstants.appName, style: textTheme.headlineMedium),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(AppConstants.tagline, style: textTheme.bodyMedium),
+                  ],
+                ),
+              ),
+              const OfflineBadge(),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            AppConstants.tagline,
-            style: textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant),
-          ),
-          const SizedBox(height: 16),
-          const OfflineBadge(),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.xl),
           Container(
-            padding: const EdgeInsets.all(22),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
+              gradient: const LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [AppColors.indigo, AppColors.indigoDark],
+              ),
               borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'OFFLINE ANDROID APP',
-                  style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700),
+                Text(
+                  'OFFLINE FIRST',
+                  style: textTheme.labelSmall?.copyWith(
+                    color: AppColors.tealLight,
+                    letterSpacing: 1.0,
+                  ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: AppSpacing.sm),
                 const Text(
                   'Askora is ready to run offline',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
+                    height: 1.25,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: AppSpacing.lg),
                 FilledButton.icon(
                   onPressed: onExplore,
                   style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: colors.primary,
+                    backgroundColor: AppColors.white,
+                    foregroundColor: AppColors.indigoDark,
                   ),
-                  icon: const Icon(Icons.explore),
+                  icon: const Icon(Icons.explore_rounded),
                   label: const Text('Get started'),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          AskoraCard(
+            child: Row(
+              children: [
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: colors.secondaryContainer,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(Icons.palette_outlined, color: colors.secondary),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('Consistent Design System', style: textTheme.titleSmall),
+                      const SizedBox(height: 2),
+                      Text(
+                        'Indigo, teal, and clean neutral surfaces with light & dark mode.',
+                        style: textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

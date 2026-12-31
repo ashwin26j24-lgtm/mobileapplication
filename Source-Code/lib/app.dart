@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
 import 'screens/screens.dart';
-import 'theme/app_theme.dart';
+import 'theme/theme.dart';
 
 class AskoraApp extends StatefulWidget {
   const AskoraApp({super.key});
