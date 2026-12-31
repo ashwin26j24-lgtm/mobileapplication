@@ -4,10 +4,16 @@ import 'package:askora/app.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/services/phone_scenario_service.dart';
+import 'package:askora/services/preposition_service.dart';
 import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('PrepositionService exposes rule groups and exercises', () {
+    const service = PrepositionService();
+    expect(service.getGroups().length, 4);
+    expect(service.getExercises().length, 8);
+  });
   test('QuestionFormationService provides patterns and exercises', () {
     const service = QuestionFormationService();
     expect(service.getPatterns().length, 4);
@@ -125,6 +131,7 @@ void main() {
     expect(find.text('Communication Practice'), findsOneWidget);
     expect(find.text('Telephone Conversations'), findsOneWidget);
     expect(find.text('Question Formation'), findsOneWidget);
+    expect(find.text('Preposition Practice'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();

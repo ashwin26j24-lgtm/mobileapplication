@@ -7,6 +7,7 @@ export 'lesson_detail_screen.dart';
 export 'onboarding_screen.dart';
 export 'phone_practice_screen.dart';
 export 'practice_screen.dart';
+export 'preposition_practice_screen.dart';
 export 'profile_screen.dart';
 export 'progress_screen.dart';
 export 'question_formation_screen.dart';
