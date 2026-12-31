@@ -1,0 +1,24 @@
+# Changelog
+
+All notable commit-by-commit progressions for this project are documented in this file (most recent first).
+
+---
+
+## [041a69e] - 2026-12-31 12:24:03 IST
+
+- **Progression**: `5581d78` --> `041a69e`
+- **Old Commit Hash**: `5581d78`
+- **New Commit Hash**: `041a69e`
+- **Timestamp (IST)**: `2026-12-31 12:24:03 IST`
+- **Commit Message**: `feat(setup): initialize Askora offline Flutter Android project`
+
+### Progression Summary
+Phase 1 prompt: project setup - create Askora as an offline Android application using Flutter and Dart.
+Initialized fresh Askora project (com.example.askora) in mobileapplication repository with clean starter template.
+Configured pubspec.yaml, Android Gradle/Manifest, MainActivity, web metadata, Material 3 app shell, and widget test.
+Added README.md, Source-Code/README.md, PROMPTS.md, and .gitignore rules excluding log files.
+
+### Keylogger Report
+No keylogger logs were read or committed for this fresh repository setup.
+
+---
