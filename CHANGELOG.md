@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1c864b0] - 2026-12-31 12:46:18 IST
+
+- **Progression**: `e2ae18f` --> `8dc67ac` --> `1c864b0`
+- **Old Commit Hash**: `e2ae18f` (changelog commit: `8dc67ac`)
+- **New Commit Hash**: `1c864b0`
+- **Timestamp (IST)**: `2026-12-31 12:46:18 IST`
+- **Commit Message**: `feat(learn): organize English learning materials into eight categories`
+
+### Progression Summary
+Phase 9 prompt: learning categories - organize English learning materials into different categories.
+Added LearningCategory model and LearningCategoryService with 8 English categories, search, and level filtering.
+Added LearningCategoryCard and upgraded LearnScreen with search bar, level chips, and topic preview sheets.
+Updated widget_test.dart, README.md, and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [e2ae18f] - 2026-12-31 12:44:04 IST
 
 - **Progression**: `e48b8d5` --> `c6343c5` --> `e2ae18f`
