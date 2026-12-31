@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [18dad7b] - 2026-12-31 13:08:06 IST
+
+- **Progression**: `6623ec6` --> `a5f1156` --> `18dad7b`
+- **Old Commit Hash**: `6623ec6` (changelog commit: `a5f1156`)
+- **New Commit Hash**: `18dad7b`
+- **Timestamp (IST)**: `2026-12-31 13:08:06 IST`
+- **Commit Message**: `feat(progress): display completed lessons, scores, accuracy, and weekly chart`
+
+### Progression Summary
+Phase 20 prompt: progress tracking - display completed lessons, practice scores, accuracy, and weekly progress.
+Added PracticeRecord and WeeklyDayStat models plus SharedPreferences-backed ProgressService.
+Built WeeklyProgressChart widget and wired completed practice sessions to save scores automatically.
+Upgraded ProgressScreen with overview metrics, weekly chart, recent scores, and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [6623ec6] - 2026-12-31 13:06:55 IST
 
 - **Progression**: `163f27e` --> `5e8b599` --> `6623ec6`
