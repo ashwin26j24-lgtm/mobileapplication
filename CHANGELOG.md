@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e2ae18f] - 2026-12-31 12:44:04 IST
+
+- **Progression**: `e48b8d5` --> `c6343c5` --> `e2ae18f`
+- **Old Commit Hash**: `e48b8d5` (changelog commit: `c6343c5`)
+- **New Commit Hash**: `e2ae18f`
+- **Timestamp (IST)**: `2026-12-31 12:44:04 IST`
+- **Commit Message**: `feat(home): add welcome message, daily activities, recent topics, progress, and profile shortcut`
+
+### Progression Summary
+Phase 8 prompt: home dashboard - display a welcome message, daily activities, recent topics, learning progress, and profile.
+Added DailyActivity, RecentTopic, and LearningProgressSummary models in lib/models/.
+Created DailyActivityCard, LearningProgressCard, and RecentTopicTile widgets in lib/widgets/.
+Updated HomeScreen with profile shortcut, interactive daily activities, progress summary, and recent topics; updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [e48b8d5] - 2026-12-31 12:40:57 IST
 
 - **Progression**: `61cdf19` --> `a37c335` --> `e48b8d5`
