@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [46796a8] - 2026-12-31 13:15:51 IST
+
+- **Progression**: `68ddff1` --> `616a31b` --> `46796a8`
+- **Old Commit Hash**: `68ddff1` (changelog commit: `616a31b`)
+- **New Commit Hash**: `46796a8`
+- **Timestamp (IST)**: `2026-12-31 13:15:51 IST`
+- **Commit Message**: `docs(release): finalize Askora docs and APK build instructions`
+
+### Progression Summary
+Phase 25 prompt: APK build - run flutter build apk --release and provide the APK location if build succeeds.
+Attempted flutter build apk --release inside Source-Code/; stopped because Flutter SDK is not installed on this machine.
+Updated apk/README.md with exact local build commands and expected output path (no APK binary fabricated).
+Finalized README.md and PROMPTS.md completing all 25 phases (51 total commits).
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [68ddff1] - 2026-12-31 13:14:08 IST
 
 - **Progression**: `1879277` --> `0acd193` --> `68ddff1`
