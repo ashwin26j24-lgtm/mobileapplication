@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5934673] - 2026-12-31 12:55:32 IST
+
+- **Progression**: `610b04e` --> `fc81c0a` --> `5934673`
+- **Old Commit Hash**: `610b04e` (changelog commit: `fc81c0a`)
+- **New Commit Hash**: `5934673`
+- **Timestamp (IST)**: `2026-12-31 12:55:32 IST`
+- **Commit Message**: `feat(practice): add preposition explanations, examples, and interactive drills`
+
+### Progression Summary
+Phase 13 prompt: preposition practice - explain prepositions with examples and interactive practice.
+Added PrepositionRule, PrepositionGroup, and PrepositionExercise models in lib/models/.
+Created PrepositionService with 4 preposition groups and 8 fill-in-the-blank exercises.
+Added PrepositionPracticeScreen, wired into PracticeScreen, and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [610b04e] - 2026-12-31 12:53:23 IST
 
 - **Progression**: `64879cf` --> `85eff5f` --> `610b04e`
