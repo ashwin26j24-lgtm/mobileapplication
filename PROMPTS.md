@@ -1,0 +1,8 @@
+# Askora — 25-Step Prompt Progression
+
+Repository: `https://github.com/ashwin26j24-lgtm/mobileapplication.git`  
+Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog): record progression for <hash>`) → **50+ total commits** across 25 steps.
+
+| Phase | Prompt | Status | Notes |
+| --- | --- | --- | --- |
+| 1 | Phase 1 - project setup: create Askora as an offline Android application using Flutter and Dart | Completed | See `CHANGELOG.md` for commit progression hashes |

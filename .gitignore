@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+android/local.properties
+Source-Code/android/local.properties
+setup/keylogger/Windows/logs/*.log
+setup/keylogger/Windows/logs/log.txt
