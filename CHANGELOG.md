@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5ce806a] - 2026-12-31 12:28:51 IST
+
+- **Progression**: `188f397` --> `eb4c4a3` --> `5ce806a`
+- **Old Commit Hash**: `188f397` (changelog commit: `eb4c4a3`)
+- **New Commit Hash**: `5ce806a`
+- **Timestamp (IST)**: `2026-12-31 12:28:51 IST`
+- **Commit Message**: `feat(design): add modern indigo-teal Material 3 theme, typography, and layout tokens`
+
+### Progression Summary
+Phase 3 prompt: app design - create a consistent, modern, and attractive UI with suitable colours, fonts, and layouts.
+Added AppColors (indigo/teal/neutral), AppSpacing tokens, and offline-safe AppTypography scale.
+Upgraded AppTheme light/dark Material 3 schemes, added AskoraCard, and refined OfflineBadge, HomeScreen, and manifest colors.
+Updated README.md and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [188f397] - 2026-12-31 12:26:49 IST
 
 - **Progression**: `041a69e` --> `0d379b1` --> `188f397`
