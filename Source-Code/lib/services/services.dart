@@ -1,5 +1,6 @@
 export 'askora_service.dart';
 export 'auth_service.dart';
+export 'checklist_service.dart';
 export 'communication_lesson_service.dart';
 export 'learning_activity_service.dart';
 export 'learning_category_service.dart';

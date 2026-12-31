@@ -5,6 +5,7 @@ export 'explore_screen.dart';
 export 'home_screen.dart';
 export 'learn_screen.dart';
 export 'learning_activities_screen.dart';
+export 'learning_checklist_screen.dart';
 export 'lesson_detail_screen.dart';
 export 'onboarding_screen.dart';
 export 'phone_practice_screen.dart';

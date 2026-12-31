@@ -4,7 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:askora/app.dart';
 import 'package:askora/database/questions_database.dart';
 import 'package:askora/models/practice_session.dart';
+import 'package:askora/screens/learning_checklist_screen.dart';
 import 'package:askora/screens/practice_session_screen.dart';
+import 'package:askora/services/checklist_service.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
 import 'package:askora/services/learning_category_service.dart';
@@ -183,6 +185,21 @@ void main() {
     expect(find.text('Question 2 of 2'), findsOneWidget);
   });
 
+  testWidgets('LearningChecklistScreen toggles lessons and updates progress',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: LearningChecklistScreen()),
+    );
+
+    expect(find.text('Checklist Progress'), findsOneWidget);
+    expect(find.text('0%'), findsOneWidget);
+
+    await tester.tap(find.text(ChecklistService.defaultItems.first.title));
+    await tester.pumpAndSettle();
+
+    expect(find.text('1 of 14 items completed (saved offline)'), findsOneWidget);
+  });
+
   testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
@@ -207,6 +224,7 @@ void main() {
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
     expect(find.text('Your Progress'), findsOneWidget);
+    expect(find.text('Learning Checklist'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
