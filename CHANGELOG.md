@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [071aca2] - 2026-12-31 12:30:55 IST
+
+- **Progression**: `5ce806a` --> `d3e3726` --> `071aca2`
+- **Old Commit Hash**: `5ce806a` (changelog commit: `d3e3726`)
+- **New Commit Hash**: `071aca2`
+- **Timestamp (IST)**: `2026-12-31 12:30:55 IST`
+- **Commit Message**: `feat(splash): add animated Askora logo and splash screen`
+
+### Progression Summary
+Phase 4 prompt: splash screen - display the Askora logo and application name with a short animation.
+Added custom-painted AskoraLogo widget using the indigo and teal brand palette.
+Created animated SplashScreen with scale, fade, and slide transitions, tap-to-skip, and auto-transition.
+Wired SplashScreen into app.dart, updated widget_test.dart, README.md, and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [5ce806a] - 2026-12-31 12:28:51 IST
 
 - **Progression**: `188f397` --> `eb4c4a3` --> `5ce806a`
