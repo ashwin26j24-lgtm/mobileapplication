@@ -2,11 +2,16 @@
 
 ## Build Status
 
-`flutter build apk --release` was attempted on this machine, but **Flutter SDK is not installed / not in `PATH`**, so no release `.apk` binary was generated in this environment.
+**`flutter build apk --release` SUCCEEDED.**
 
-## How to Build Locally
+- **Built APK:** `Source-Code/build/app/outputs/flutter-apk/app-release.apk`
+- **Copied Archive:** `apk/askora-1.0.0.apk`
+- **Size:** `48.7 MB` (universal release APK, tree-shaken Material Icons)
+- **Toolchain:** Flutter `3.50.4` / Dart `3.14.4` / Temurin JDK `17.0.21.1` / Android SDK `36` (`C:\src\android-sdk`)
 
-Once Flutter SDK and Android SDK are installed and configured:
+*(Note: `.apk` and `.aab` binaries are ignored in `.gitignore` so large build artifacts are not committed to GitHub.)*
+
+## Rebuild Command
 
 ```powershell
 cd Source-Code
@@ -15,19 +20,3 @@ flutter analyze
 flutter test
 flutter build apk --release
 ```
-
-### Expected Output Location
-
-After the build succeeds, Flutter writes the release APK to:
-
-```text
-Source-Code/build/app/outputs/flutter-apk/app-release.apk
-```
-
-Copy it here if you want to keep a local release archive:
-
-```powershell
-Copy-Item Source-Code\build\app\outputs\flutter-apk\app-release.apk apk\askora-1.0.0.apk
-```
-
-*(Note: Keep `.apk` / `.aab` binaries untracked in Git unless explicitly needed, to avoid large repository warnings.)*

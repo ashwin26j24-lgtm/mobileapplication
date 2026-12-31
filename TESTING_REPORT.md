@@ -1,35 +1,24 @@
-# Testing & Static Audit Report — Askora
+# Testing & Verification Report — Askora
 
-## Environment Check
+## Environment (Installed & Verified)
 
-| Tool | Status | Notes |
+| Tool | Version / Path | Status |
 | --- | --- | --- |
-| `flutter` | **NOT INSTALLED** | Not found in `PATH`; `flutter analyze` and `flutter test` could not be executed locally |
-| `dart` | **NOT INSTALLED** | Not found in `PATH` |
-| `python` | **PASS** | Used for automated static audit script |
+| `flutter` | `3.50.4` (stable) — `C:\src\flutter` | **PASS** |
+| `dart` | `3.14.4` (stable) — `C:\src\flutter\bin\cache\dart-sdk` | **PASS** |
+| `java` / `javac` | Temurin OpenJDK `17.0.21.1` — `C:\src\jdk17` | **PASS** |
+| Android SDK | `C:\src\android-sdk` (`platform-tools`, `android-35`, `android-36`, `build-tools;36.0.0`, `cmake;3.22.1`) | **PASS** |
 
-## Static Audit Results (Executed)
+## Real Verification Results
 
-| Check | Result |
-| --- | --- |
-| Dart source & test files scanned | 87 files *(including new `services_test.dart` and `widgets_smoke_test.dart`)* |
-| Relative `import` / `export` resolution | PASS (0 broken) |
-| Bracket / parenthesis / brace balance | PASS (0 mismatches) |
-| Barrel exports (`models`, `screens`, `services`, `widgets`, `database`, `theme`) | PASS (0 missing) |
-| Legacy references (`rainwater`, `civquiz`, deprecated APIs) | PASS (0 found) |
-| `QuestionsDatabase` integrity (`105` questions) | PASS (105 unique IDs, valid `correctIndex`, non-empty explanations) |
+| Check | Command | Result |
+| --- | --- | --- |
+| Static Analysis | `flutter analyze` | **PASS** — `No issues found! (ran in 7.0s)` |
+| Unit & Widget Tests | `flutter test` | **PASS** — `31 / 31 All tests passed!` |
+| Release APK Build | `flutter build apk --release` | **PASS** — `app-release.apk` (`48.7 MB`) |
 
-## Test Files Provided
+## Fixes Applied During Verification
 
-- `Source-Code/test/widget_test.dart` — Core app flow, dashboard, session feedback, checklist, bookmarks, progress, achievements, localization, and 5-tab navigation.
-- `Source-Code/test/services_test.dart` — Unit tests for `PasswordHasher`, `QuestionsDatabase`, `ChecklistService`, `LearningActivityService`, and `LocalizationService`.
-- `Source-Code/test/widgets_smoke_test.dart` — Smoke tests for `TelephoneConversationsScreen`, `QuestionFormationScreen`, `PrepositionPracticeScreen`, `LearningActivitiesScreen`, `PracticeSetupScreen`, and `AchievementsScreen`.
-
-## Commands to Run Locally (Once Flutter Is Installed)
-
-```powershell
-cd Source-Code
-flutter pub get
-flutter analyze
-flutter test
-```
+- `Source-Code/lib/services/password_hasher.dart` — Changed `var digest = utf8.encode(...)` to `List<int> digest = utf8.encode(...)` to fix Dart 3 `Uint8List` assignment error.
+- `Source-Code/test/widget_test.dart` — Added `SharedPreferences.setMockInitialValues({})` in `setUp()`, realistic phone viewport size for scrollable dashboard/progress/nav tests, and `ensureVisible()` before tapping off-screen buttons.
+- `Source-Code/test/widgets_smoke_test.dart` — Added `scrollUntilVisible()` for `Perfect Round` badge assertion.

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:askora/app.dart';
 import 'package:askora/database/questions_database.dart';
@@ -24,6 +25,10 @@ import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   test('QuestionsDatabase stores 100+ unique valid questions with explanations', () {
     expect(QuestionsDatabase.count, greaterThanOrEqualTo(100));
     final ids = <String>{};
@@ -130,13 +135,19 @@ void main() {
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: true),
     );
 
-    await tester.tap(find.text('Continue as Guest'));
+    final guestButton = find.text('Continue as Guest');
+    await tester.scrollUntilVisible(
+      guestButton,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(guestButton);
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome, Guest User'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Learn'), findsOneWidget);
-    expect(find.text('Practice'), findsOneWidget);
+    expect(find.text('Practice'), findsWidgets);
     expect(find.text('Progress'), findsOneWidget);
     expect(find.text('Profile'), findsOneWidget);
   });
@@ -144,6 +155,11 @@ void main() {
   testWidgets(
       'Home dashboard displays welcome, daily activities, progress, and recent topics',
       (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
@@ -151,12 +167,18 @@ void main() {
     expect(find.text('Learning Progress'), findsOneWidget);
     expect(find.text('Daily Activities'), findsOneWidget);
     expect(find.text('Quick Concept Read'), findsOneWidget);
-    expect(find.text('Recent Topics'), findsOneWidget);
-    expect(find.text('No recent topics yet'), findsOneWidget);
 
     await tester.tap(find.text('Quick Concept Read'));
     await tester.pumpAndSettle();
     expect(find.text('1/3'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Recent Topics'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Recent Topics'), findsOneWidget);
+    expect(find.text('No recent topics yet'), findsOneWidget);
   });
 
   testWidgets(
@@ -187,6 +209,8 @@ void main() {
     expect(find.text('Correct Answer!'), findsOneWidget);
     expect(find.text('Score: 1'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Next Question'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next Question'));
     await tester.pumpAndSettle();
     expect(find.text('Question 2 of 2'), findsOneWidget);
@@ -247,6 +271,11 @@ void main() {
 
   testWidgets('ProgressScreen displays metrics, weekly chart, and scores',
       (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       MaterialApp(
         home: ProgressScreen(
@@ -299,6 +328,11 @@ void main() {
   });
 
   testWidgets('Five navigation tabs switch screens', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
     );

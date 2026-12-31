@@ -3,7 +3,7 @@
 > **Platform:** Android (Flutter & Dart, Offline-First)  
 > **Package ID:** `com.example.askora`  
 > **Version:** `1.0.0`  
-> **Status:** All 25 Phases Completed *(release APK build pending local Flutter SDK)*
+> **Status:** All 25 Phases Completed & Release APK Built (`48.7 MB`)
 
 ---
 

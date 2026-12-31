@@ -1,5 +1,7 @@
 .DS_Store
 *.log
+*.apk
+*.aab
 android/local.properties
 Source-Code/android/local.properties
 setup/keylogger/Windows/logs/*.log

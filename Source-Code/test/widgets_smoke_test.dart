@@ -77,6 +77,11 @@ void main() {
       ),
     );
     expect(find.text('First Step'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text('Perfect Round'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Perfect Round'), findsOneWidget);
   });
 }

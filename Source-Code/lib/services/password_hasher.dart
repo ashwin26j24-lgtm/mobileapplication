@@ -26,7 +26,7 @@ abstract final class PasswordHasher {
   }
 
   static String hashPassword(String password, String salt) {
-    var digest = utf8.encode('$salt:$password');
+    List<int> digest = utf8.encode('$salt:$password');
     for (var i = 0; i < _iterations; i++) {
       digest = _sha256(digest);
     }
