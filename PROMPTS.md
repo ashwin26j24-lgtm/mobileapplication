@@ -25,3 +25,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 18 | Phase 18 - learning checklist: add interactive checklists to track completed lessons and activities | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 19 | Phase 19 - search and bookmarks: allow users to search learning materials and save favourite topics | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 20 | Phase 20 - progress tracking: display completed lessons, practice scores, accuracy, and weekly progress | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 21 | Phase 21 - achievements: award badges for completed lessons, high scores, and learning streaks | Completed | See `CHANGELOG.md` for commit progression hashes |

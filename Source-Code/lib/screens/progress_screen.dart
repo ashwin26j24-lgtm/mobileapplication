@@ -4,6 +4,7 @@ import '../models/models.dart';
 import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
+import 'achievements_screen.dart';
 import 'learning_checklist_screen.dart';
 
 /// Progress tracking tab displaying completed lessons, practice scores,
@@ -74,6 +75,11 @@ class _ProgressScreenState extends State<ProgressScreen> {
             i.kind == ChecklistKind.lesson &&
             _completedChecklistIds.contains(i.id))
         .length;
+    final badges = AchievementService.evaluate(
+      completedLessons: completedLessons,
+      records: _records,
+    );
+    final unlockedBadges = badges.where((b) => b.isUnlocked).length;
 
     return Scaffold(
       appBar: AppBar(
@@ -161,6 +167,62 @@ class _ProgressScreenState extends State<ProgressScreen> {
                           const SizedBox(height: 2),
                           Text(
                             '${_completedChecklistIds.length} of ${ChecklistService.defaultItems.length} items completed.',
+                            style: textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => AchievementsScreen(
+                      completedLessons: completedLessons,
+                      records: _records,
+                    ),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      decoration: BoxDecoration(
+                        color: colors.tertiaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.emoji_events_rounded,
+                        color: colors.tertiary,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Achievements & Badges',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '$unlockedBadges of ${badges.length} badges unlocked.',
                             style: textTheme.bodySmall,
                           ),
                         ],

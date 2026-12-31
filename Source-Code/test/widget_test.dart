@@ -9,6 +9,7 @@ import 'package:askora/screens/learning_checklist_screen.dart';
 import 'package:askora/screens/practice_session_screen.dart';
 import 'package:askora/screens/progress_screen.dart';
 import 'package:askora/screens/saved_screen.dart';
+import 'package:askora/services/achievement_service.dart';
 import 'package:askora/services/progress_service.dart';
 import 'package:askora/services/checklist_service.dart';
 import 'package:askora/services/communication_lesson_service.dart';
@@ -266,6 +267,27 @@ void main() {
     expect(find.text('80%'), findsWidgets);
     expect(find.text('Weekly Progress'), findsOneWidget);
     expect(find.text('Grammar & Style'), findsOneWidget);
+  });
+
+  test('AchievementService unlocks lesson, score, and streak badges', () {
+    final now = DateTime(2026, 12, 31, 12, 0);
+    final records = List.generate(3, (i) {
+      return PracticeRecord(
+        id: 'r$i',
+        topicLabel: 'Grammar',
+        difficultyLabel: 'Beginner',
+        correctAnswers: i == 0 ? 5 : 4,
+        totalQuestions: 5,
+        completedAtIso: now.subtract(Duration(days: i)).toIso8601String(),
+      );
+    });
+    expect(AchievementService.computeStreakDays(records, now: now), 3);
+    final badges = AchievementService.evaluate(
+      completedLessons: 4,
+      records: records,
+      now: now,
+    );
+    expect(badges.where((b) => b.isUnlocked).length, 6);
   });
 
   testWidgets('Five navigation tabs switch screens', (tester) async {

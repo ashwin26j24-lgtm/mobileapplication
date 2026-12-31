@@ -1,4 +1,5 @@
 export 'about_screen.dart';
+export 'achievements_screen.dart';
 export 'activity_runner_screen.dart';
 export 'auth_screen.dart';
 export 'explore_screen.dart';

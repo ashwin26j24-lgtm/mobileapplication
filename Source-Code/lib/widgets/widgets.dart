@@ -1,3 +1,4 @@
+export 'achievement_badge_card.dart';
 export 'answer_option_tile.dart';
 export 'askora_card.dart';
 export 'askora_logo.dart';
