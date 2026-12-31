@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [17f9882] - 2026-12-31 13:09:42 IST
+
+- **Progression**: `18dad7b` --> `7050953` --> `17f9882`
+- **Old Commit Hash**: `18dad7b` (changelog commit: `7050953`)
+- **New Commit Hash**: `17f9882`
+- **Timestamp (IST)**: `2026-12-31 13:09:42 IST`
+- **Commit Message**: `feat(achievements): award badges for completed lessons, high scores, and streaks`
+
+### Progression Summary
+Phase 21 prompt: achievements - award badges for completed lessons, high scores and learning streaks.
+Added BadgeCategory and AchievementBadge models plus AchievementService with real streak calculation and 8 badges.
+Built AchievementBadgeCard and filterable AchievementsScreen.
+Wired Achievements into ProgressScreen and added unit tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [18dad7b] - 2026-12-31 13:08:06 IST
 
 - **Progression**: `6623ec6` --> `a5f1156` --> `18dad7b`
