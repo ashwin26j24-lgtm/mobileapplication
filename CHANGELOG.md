@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b536c9d] - 2026-12-31 15:03:22 IST
+
+- **Progression**: `1ae0651` --> `c611c01` --> `b536c9d`
+- **Old Commit Hash**: `1ae0651` (changelog commit: `c611c01`)
+- **New Commit Hash**: `b536c9d`
+- **Timestamp (IST)**: `2026-12-31 15:03:22 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build and upload release APK`
+
+### Progression Summary
+Added GitHub Actions workflow (.github/workflows/build-apk.yml) to run flutter pub get, analyze, test, and build apk --release.
+Uploads app-release.apk as the askora-release-apk Actions artifact (30-day retention) on every push to main or manual trigger.
+
+### Keylogger Report
+No keylogger logs were read or committed for this CI workflow update.
+
+---
+
 ## [1ae0651] - 2026-12-31 14:33:08 IST
 
 - **Progression**: `46796a8` --> `c499304` --> `1ae0651`
