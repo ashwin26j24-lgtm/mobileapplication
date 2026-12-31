@@ -10,3 +10,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 3 | Phase 3 - app design: create a consistent, modern, and attractive UI with suitable colours, fonts, and layouts | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 4 | Phase 4 - splash screen: display the Askora logo and application name with a short animation | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 5 | Phase 5 - onboarding: introduce learning materials, communication practice, and progress tracking through three swipeable screens | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 6 | Phase 6 - login and registration: add local user registration, login, and guest access | Completed | See `CHANGELOG.md` for commit progression hashes |

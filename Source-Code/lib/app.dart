@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/app_constants.dart';
+import 'models/models.dart';
 import 'screens/screens.dart';
 import 'services/services.dart';
 import 'theme/theme.dart';
@@ -10,12 +11,16 @@ class AskoraApp extends StatefulWidget {
     super.key,
     this.showSplash = true,
     this.showOnboarding,
+    this.showAuth,
     this.preferencesService = const PreferencesService(),
+    this.authService = const AuthService(),
   });
 
   final bool showSplash;
   final bool? showOnboarding;
+  final bool? showAuth;
   final PreferencesService preferencesService;
+  final AuthService authService;
 
   @override
   State<AskoraApp> createState() => _AskoraAppState();
@@ -25,6 +30,8 @@ class _AskoraAppState extends State<AskoraApp> {
   final ThemeMode _themeMode = ThemeMode.system;
   late bool _showSplash;
   late bool _showOnboarding;
+  late bool _showAuth;
+  UserAccount? _currentUser;
   int _selectedIndex = 0;
 
   @override
@@ -32,15 +39,29 @@ class _AskoraAppState extends State<AskoraApp> {
     super.initState();
     _showSplash = widget.showSplash;
     _showOnboarding = widget.showOnboarding ?? true;
-    if (widget.showOnboarding == null) {
-      _loadOnboardingStatus();
+    _showAuth = widget.showAuth ?? true;
+    if (widget.showOnboarding == null || widget.showAuth == null) {
+      _loadInitialState();
     }
   }
 
-  Future<void> _loadOnboardingStatus() async {
-    final completed = await widget.preferencesService.hasCompletedOnboarding();
+  Future<void> _loadInitialState() async {
+    final completedOnboarding = widget.showOnboarding == null
+        ? await widget.preferencesService.hasCompletedOnboarding()
+        : !_showOnboarding;
+    final savedUser =
+        widget.showAuth == null ? await widget.authService.getCurrentUser() : null;
+
     if (!mounted) return;
-    setState(() => _showOnboarding = !completed);
+    setState(() {
+      if (widget.showOnboarding == null) {
+        _showOnboarding = !completedOnboarding;
+      }
+      if (widget.showAuth == null && savedUser != null) {
+        _currentUser = savedUser;
+        _showAuth = false;
+      }
+    });
   }
 
   void _finishOnboarding() {
@@ -48,12 +69,36 @@ class _AskoraAppState extends State<AskoraApp> {
     widget.preferencesService.setOnboardingCompleted(true);
   }
 
+  void _handleAuthenticated(UserAccount user) {
+    setState(() {
+      _currentUser = user;
+      _showAuth = false;
+      _selectedIndex = 0;
+    });
+  }
+
+  Future<void> _handleSignOut() async {
+    await widget.authService.signOut();
+    if (!mounted) return;
+    setState(() {
+      _currentUser = null;
+      _showAuth = true;
+      _selectedIndex = 0;
+    });
+  }
+
   Widget _buildMainShell() {
     final destinations = <Widget>[
-      HomeScreen(onExplore: () => setState(() => _selectedIndex = 1)),
+      HomeScreen(
+        onExplore: () => setState(() => _selectedIndex = 1),
+        currentUser: _currentUser,
+      ),
       const ExploreScreen(),
       const SavedScreen(),
-      const AboutScreen(),
+      AboutScreen(
+        currentUser: _currentUser,
+        onSignOut: _handleSignOut,
+      ),
     ];
 
     return Scaffold(
@@ -99,6 +144,13 @@ class _AskoraAppState extends State<AskoraApp> {
       return OnboardingScreen(
         key: const ValueKey('onboarding-screen'),
         onFinished: _finishOnboarding,
+      );
+    }
+    if (_showAuth) {
+      return AuthScreen(
+        key: const ValueKey('auth-screen'),
+        authService: widget.authService,
+        onAuthenticated: _handleAuthenticated,
       );
     }
     return _buildMainShell();

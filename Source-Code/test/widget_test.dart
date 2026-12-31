@@ -5,7 +5,7 @@ import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
   testWidgets('Askora splash screen transitions to onboarding', (tester) async {
-    await tester.pumpWidget(const AskoraApp(showOnboarding: true));
+    await tester.pumpWidget(const AskoraApp(showOnboarding: true, showAuth: true));
 
     expect(find.byType(AskoraLogo), findsOneWidget);
     expect(find.text('Askora'), findsOneWidget);
@@ -16,10 +16,10 @@ void main() {
     expect(find.text('Structured Learning Materials'), findsOneWidget);
   });
 
-  testWidgets('Onboarding steps through three screens into app shell',
+  testWidgets('Onboarding steps through three screens into auth screen',
       (tester) async {
     await tester.pumpWidget(
-      const AskoraApp(showSplash: false, showOnboarding: true),
+      const AskoraApp(showSplash: false, showOnboarding: true, showAuth: true),
     );
 
     expect(find.text('Structured Learning Materials'), findsOneWidget);
@@ -34,6 +34,18 @@ void main() {
     await tester.tap(find.text('Get Started'));
     await tester.pumpAndSettle();
 
+    expect(find.text('Continue as Guest'), findsOneWidget);
+  });
+
+  testWidgets('Guest access enters Askora app shell', (tester) async {
+    await tester.pumpWidget(
+      const AskoraApp(showSplash: false, showOnboarding: false, showAuth: true),
+    );
+
+    await tester.tap(find.text('Continue as Guest'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Welcome, Guest User'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
     expect(find.text('Explore'), findsOneWidget);
     expect(find.text('Saved'), findsOneWidget);
@@ -42,7 +54,7 @@ void main() {
 
   testWidgets('Askora app shell renders navigation directly', (tester) async {
     await tester.pumpWidget(
-      const AskoraApp(showSplash: false, showOnboarding: false),
+      const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
     );
     expect(find.text('Askora'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);

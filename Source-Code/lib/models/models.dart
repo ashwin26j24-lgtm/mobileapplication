@@ -2,3 +2,4 @@
 library;
 
 export 'onboarding_item.dart';
+export 'user_account.dart';
