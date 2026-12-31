@@ -26,3 +26,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 19 | Phase 19 - search and bookmarks: allow users to search learning materials and save favourite topics | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 20 | Phase 20 - progress tracking: display completed lessons, practice scores, accuracy, and weekly progress | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 21 | Phase 21 - achievements: award badges for completed lessons, high scores, and learning streaks | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 22 | Phase 22 - profile and settings: add profile editing, theme settings, logout, and progress reset | Completed | See `CHANGELOG.md` for commit progression hashes |

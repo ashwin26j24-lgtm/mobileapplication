@@ -39,6 +39,15 @@ class ProgressService {
     }
   }
 
+  Future<void> clearRecords() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_recordsKey);
+    } catch (_) {
+      // Ignore storage errors when no platform plugin channel is active.
+    }
+  }
+
   static int computeOverallAccuracy(List<PracticeRecord> records) {
     if (records.isEmpty) return 0;
     var correct = 0;

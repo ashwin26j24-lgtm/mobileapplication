@@ -318,6 +318,8 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
+    expect(find.text('Theme Settings'), findsOneWidget);
+    expect(find.text('Reset Learning Progress'), findsOneWidget);
     expect(find.text('Offline-first design'), findsOneWidget);
   });
 }

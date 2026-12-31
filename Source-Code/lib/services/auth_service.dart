@@ -176,6 +176,26 @@ class AuthService {
     return guest;
   }
 
+  Future<UserAccount?> updateProfileName({
+    required UserAccount currentUser,
+    required String newName,
+  }) async {
+    final trimmed = newName.trim();
+    if (trimmed.length < 2) return null;
+
+    final updated = currentUser.copyWith(fullName: trimmed);
+    if (!currentUser.isGuest) {
+      final accounts = await _loadAccounts();
+      final nextAccounts = accounts.map((a) {
+        if (a.id == currentUser.id) return updated;
+        return a;
+      }).toList();
+      await _saveAccounts(nextAccounts);
+    }
+    await _saveSession(updated);
+    return updated;
+  }
+
   Future<void> signOut() async {
     await _saveSession(null);
   }

@@ -14,6 +14,8 @@ class AskoraApp extends StatefulWidget {
     this.showAuth,
     this.preferencesService = const PreferencesService(),
     this.authService = const AuthService(),
+    this.progressService = const ProgressService(),
+    this.checklistService = const ChecklistService(),
   });
 
   final bool showSplash;
@@ -21,13 +23,15 @@ class AskoraApp extends StatefulWidget {
   final bool? showAuth;
   final PreferencesService preferencesService;
   final AuthService authService;
+  final ProgressService progressService;
+  final ChecklistService checklistService;
 
   @override
   State<AskoraApp> createState() => _AskoraAppState();
 }
 
 class _AskoraAppState extends State<AskoraApp> {
-  final ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.system;
   late bool _showSplash;
   late bool _showOnboarding;
   late bool _showAuth;
@@ -40,12 +44,11 @@ class _AskoraAppState extends State<AskoraApp> {
     _showSplash = widget.showSplash;
     _showOnboarding = widget.showOnboarding ?? true;
     _showAuth = widget.showAuth ?? true;
-    if (widget.showOnboarding == null || widget.showAuth == null) {
-      _loadInitialState();
-    }
+    _loadInitialState();
   }
 
   Future<void> _loadInitialState() async {
+    final savedTheme = await widget.preferencesService.loadThemeMode();
     final completedOnboarding = widget.showOnboarding == null
         ? await widget.preferencesService.hasCompletedOnboarding()
         : !_showOnboarding;
@@ -54,6 +57,7 @@ class _AskoraAppState extends State<AskoraApp> {
 
     if (!mounted) return;
     setState(() {
+      _themeMode = savedTheme;
       if (widget.showOnboarding == null) {
         _showOnboarding = !completedOnboarding;
       }
@@ -62,6 +66,27 @@ class _AskoraAppState extends State<AskoraApp> {
         _showAuth = false;
       }
     });
+  }
+
+  void _changeThemeMode(ThemeMode mode) {
+    setState(() => _themeMode = mode);
+    widget.preferencesService.saveThemeMode(mode);
+  }
+
+  Future<void> _updateProfileName(String newName) async {
+    final active = _currentUser;
+    if (active == null) return;
+    final updated = await widget.authService.updateProfileName(
+      currentUser: active,
+      newName: newName,
+    );
+    if (!mounted || updated == null) return;
+    setState(() => _currentUser = updated);
+  }
+
+  Future<void> _resetLearningProgress() async {
+    await widget.progressService.clearRecords();
+    await widget.checklistService.clearCompletedIds();
   }
 
   void _finishOnboarding() {
@@ -101,6 +126,10 @@ class _AskoraAppState extends State<AskoraApp> {
       const ProgressScreen(),
       ProfileScreen(
         currentUser: _currentUser,
+        themeMode: _themeMode,
+        onThemeModeChanged: _changeThemeMode,
+        onEditProfileName: _updateProfileName,
+        onResetProgress: _resetLearningProgress,
         onSignOut: _handleSignOut,
       ),
     ];

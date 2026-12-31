@@ -114,4 +114,13 @@ class ChecklistService {
       // Ignore storage errors when no platform plugin channel is active.
     }
   }
+
+  Future<void> clearCompletedIds() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_completedKey);
+    } catch (_) {
+      // Ignore storage errors when no platform plugin channel is active.
+    }
+  }
 }

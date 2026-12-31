@@ -42,6 +42,21 @@ class UserAccount {
   final bool isGuest;
   final String createdAtIso;
 
+  UserAccount copyWith({
+    String? fullName,
+    String? email,
+  }) {
+    return UserAccount(
+      id: id,
+      fullName: fullName ?? this.fullName,
+      email: email ?? this.email,
+      passwordHash: passwordHash,
+      salt: salt,
+      isGuest: isGuest,
+      createdAtIso: createdAtIso,
+    );
+  }
+
   Map<String, dynamic> toMap() {
     return {
       'id': id,

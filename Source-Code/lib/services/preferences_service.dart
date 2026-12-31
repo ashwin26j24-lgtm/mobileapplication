@@ -1,3 +1,4 @@
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Offline key-value preferences wrapper for Askora.
@@ -5,6 +6,7 @@ class PreferencesService {
   const PreferencesService();
 
   static const String _onboardingCompleteKey = 'askora_onboarding_complete';
+  static const String _themeModeKey = 'askora_theme_mode_v1';
 
   Future<bool> hasCompletedOnboarding() async {
     try {
@@ -19,6 +21,37 @@ class PreferencesService {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_onboardingCompleteKey, value);
+    } catch (_) {
+      // Ignore storage errors when no platform plugin channel is active.
+    }
+  }
+
+  Future<ThemeMode> loadThemeMode() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_themeModeKey);
+      switch (raw) {
+        case 'light':
+          return ThemeMode.light;
+        case 'dark':
+          return ThemeMode.dark;
+        default:
+          return ThemeMode.system;
+      }
+    } catch (_) {
+      return ThemeMode.system;
+    }
+  }
+
+  Future<void> saveThemeMode(ThemeMode mode) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final value = switch (mode) {
+        ThemeMode.light => 'light',
+        ThemeMode.dark => 'dark',
+        ThemeMode.system => 'system',
+      };
+      await prefs.setString(_themeModeKey, value);
     } catch (_) {
       // Ignore storage errors when no platform plugin channel is active.
     }
