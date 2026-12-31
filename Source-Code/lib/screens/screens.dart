@@ -3,6 +3,7 @@ export 'auth_screen.dart';
 export 'explore_screen.dart';
 export 'home_screen.dart';
 export 'learn_screen.dart';
+export 'lesson_detail_screen.dart';
 export 'onboarding_screen.dart';
 export 'practice_screen.dart';
 export 'profile_screen.dart';

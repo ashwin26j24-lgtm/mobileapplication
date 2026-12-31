@@ -1,6 +1,7 @@
 /// Barrel export for Askora domain models.
 library;
 
+export 'communication_lesson.dart';
 export 'daily_activity.dart';
 export 'learning_category.dart';
 export 'learning_progress_summary.dart';

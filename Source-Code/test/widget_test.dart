@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:askora/app.dart';
+import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
@@ -10,6 +11,18 @@ void main() {
     expect(service.getAll().length, 8);
     expect(service.filter(query: 'emails').single.id, 'writing');
     expect(service.filter(level: 'Beginner').length, 2);
+  });
+
+  test('CommunicationLessonService covers every category with examples and phrases', () {
+    const categoryService = LearningCategoryService();
+    const lessonService = CommunicationLessonService();
+    for (final category in categoryService.getAll()) {
+      final lesson = lessonService.getByCategory(category.id);
+      expect(lesson, isNotNull);
+      expect(lesson!.explanation, isNotEmpty);
+      expect(lesson.examples, isNotEmpty);
+      expect(lesson.usefulPhrases, isNotEmpty);
+    }
   });
   testWidgets('Askora splash screen transitions to onboarding', (tester) async {
     await tester.pumpWidget(const AskoraApp(showOnboarding: true, showAuth: true));
