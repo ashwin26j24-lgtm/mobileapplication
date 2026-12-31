@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [61cdf19] - 2026-12-31 12:38:50 IST
+
+- **Progression**: `6f199fc` --> `4229ee7` --> `61cdf19`
+- **Old Commit Hash**: `6f199fc` (changelog commit: `4229ee7`)
+- **New Commit Hash**: `61cdf19`
+- **Timestamp (IST)**: `2026-12-31 12:38:50 IST`
+- **Commit Message**: `feat(auth): add Askora local registration, login, and guest access`
+
+### Progression Summary
+Phase 6 prompt: login and registration - add local user registration, login and guest access.
+Added UserAccount model, pure-Dart salted SHA-256 helper, and SharedPreferences-backed AuthService.
+Built AuthScreen with Login/Register toggle, validation, password visibility controls, and Continue as Guest.
+Wired session state into app.dart, HomeScreen, and AboutScreen (with Sign Out), updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [6f199fc] - 2026-12-31 12:35:11 IST
 
 - **Progression**: `071aca2` --> `50d28ab` --> `6f199fc`
