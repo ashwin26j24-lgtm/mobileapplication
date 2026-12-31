@@ -10,4 +10,5 @@ export 'phone_scenario_service.dart';
 export 'practice_bank_service.dart';
 export 'preferences_service.dart';
 export 'preposition_service.dart';
+export 'progress_service.dart';
 export 'question_formation_service.dart';

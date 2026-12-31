@@ -11,9 +11,11 @@ class PracticeSetupScreen extends StatefulWidget {
   const PracticeSetupScreen({
     super.key,
     this.bankService = const PracticeBankService(),
+    this.progressService = const ProgressService(),
   });
 
   final PracticeBankService bankService;
+  final ProgressService progressService;
 
   @override
   State<PracticeSetupScreen> createState() => _PracticeSetupScreenState();
@@ -30,13 +32,26 @@ class _PracticeSetupScreenState extends State<PracticeSetupScreen> {
       difficulty: _selectedDifficulty,
       questionCount: _selectedCount,
     );
+    final topicLabel = widget.bankService.topicLabelFor(_selectedTopicId);
     final questions = widget.bankService.buildSession(config);
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => PracticeSessionScreen(
           config: config,
-          topicLabel: widget.bankService.topicLabelFor(_selectedTopicId),
+          topicLabel: topicLabel,
           questions: questions,
+          onSessionCompleted: (correct, total) {
+            widget.progressService.addRecord(
+              PracticeRecord(
+                id: DateTime.now().microsecondsSinceEpoch.toString(),
+                topicLabel: topicLabel,
+                difficultyLabel: config.difficulty.label,
+                correctAnswers: correct,
+                totalQuestions: total,
+                completedAtIso: DateTime.now().toIso8601String(),
+              ),
+            );
+          },
         ),
       ),
     );

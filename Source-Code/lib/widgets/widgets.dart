@@ -7,3 +7,4 @@ export 'learning_progress_card.dart';
 export 'offline_badge.dart';
 export 'practice_feedback_banner.dart';
 export 'recent_topic_tile.dart';
+export 'weekly_progress_chart.dart';

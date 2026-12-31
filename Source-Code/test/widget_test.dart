@@ -3,10 +3,13 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:askora/app.dart';
 import 'package:askora/database/questions_database.dart';
+import 'package:askora/models/practice_record.dart';
 import 'package:askora/models/practice_session.dart';
 import 'package:askora/screens/learning_checklist_screen.dart';
 import 'package:askora/screens/practice_session_screen.dart';
+import 'package:askora/screens/progress_screen.dart';
 import 'package:askora/screens/saved_screen.dart';
+import 'package:askora/services/progress_service.dart';
 import 'package:askora/services/checklist_service.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
@@ -213,6 +216,58 @@ void main() {
     expect(find.text('Listening Comprehension'), findsNothing);
   });
 
+  test('ProgressService computes accuracy and 7-day weekly stats', () {
+    final now = DateTime(2026, 12, 31, 12, 0);
+    final records = [
+      PracticeRecord(
+        id: 'r1',
+        topicLabel: 'Questions',
+        difficultyLabel: 'Beginner',
+        correctAnswers: 4,
+        totalQuestions: 5,
+        completedAtIso: now.toIso8601String(),
+      ),
+      PracticeRecord(
+        id: 'r2',
+        topicLabel: 'Prepositions',
+        difficultyLabel: 'Intermediate',
+        correctAnswers: 3,
+        totalQuestions: 5,
+        completedAtIso: now.subtract(const Duration(days: 2)).toIso8601String(),
+      ),
+    ];
+    expect(ProgressService.computeOverallAccuracy(records), 70);
+    final stats = ProgressService.buildWeeklyStats(records, now: now);
+    expect(stats.length, 7);
+    expect(stats.last.count, 1);
+  });
+
+  testWidgets('ProgressScreen displays metrics, weekly chart, and scores',
+      (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProgressScreen(
+          initialCompletedChecklistIds: const {'chk-lesson-grammar'},
+          initialRecords: [
+            PracticeRecord(
+              id: 'r1',
+              topicLabel: 'Grammar & Style',
+              difficultyLabel: 'Beginner',
+              correctAnswers: 4,
+              totalQuestions: 5,
+              completedAtIso: DateTime.now().toIso8601String(),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.text('1/8'), findsOneWidget);
+    expect(find.text('80%'), findsWidgets);
+    expect(find.text('Weekly Progress'), findsOneWidget);
+    expect(find.text('Grammar & Style'), findsOneWidget);
+  });
+
   testWidgets('Five navigation tabs switch screens', (tester) async {
     await tester.pumpWidget(
       const AskoraApp(showSplash: false, showOnboarding: false, showAuth: false),
@@ -236,7 +291,7 @@ void main() {
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
-    expect(find.text('Your Progress'), findsOneWidget);
+    expect(find.text('Weekly Progress'), findsOneWidget);
     expect(find.text('Learning Checklist'), findsOneWidget);
 
     await tester.tap(find.text('Profile'));
