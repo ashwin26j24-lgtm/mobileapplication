@@ -1,15 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:askora/app.dart';
+import 'package:askora/models/practice_session.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
 import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/services/phone_scenario_service.dart';
+import 'package:askora/services/practice_bank_service.dart';
 import 'package:askora/services/preposition_service.dart';
 import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('PracticeBankService builds filtered sessions by topic and difficulty', () {
+    const bank = PracticeBankService();
+    final session = bank.buildSession(
+      const PracticeConfig(
+        topicId: 'questions',
+        difficulty: DifficultyLevel.intermediate,
+        questionCount: 4,
+      ),
+    );
+    expect(session.length, 4);
+    expect(session.first.topicId, 'questions');
+    expect(session.first.difficulty, DifficultyLevel.intermediate);
+  });
   test('LearningActivityService provides all four activity banks and matcher', () {
     expect(LearningActivityService.fillBlanks.length, 4);
     expect(LearningActivityService.multipleChoice.length, 4);
@@ -137,6 +152,7 @@ void main() {
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
     expect(find.text('Communication Practice'), findsOneWidget);
+    expect(find.text('Custom Practice Setup'), findsOneWidget);
     expect(find.text('Telephone Conversations'), findsOneWidget);
     expect(find.text('Question Formation'), findsOneWidget);
     expect(find.text('Preposition Practice'), findsOneWidget);

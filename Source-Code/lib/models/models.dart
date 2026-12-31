@@ -8,6 +8,7 @@ export 'learning_category.dart';
 export 'learning_progress_summary.dart';
 export 'onboarding_item.dart';
 export 'phone_scenario.dart';
+export 'practice_session.dart';
 export 'preposition_item.dart';
 export 'question_pattern.dart';
 export 'recent_topic.dart';
