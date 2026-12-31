@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6ff3df6] - 2026-12-31 13:04:33 IST
+
+- **Progression**: `269b9de` --> `f014924` --> `6ff3df6`
+- **Old Commit Hash**: `269b9de` (changelog commit: `f014924`)
+- **New Commit Hash**: `6ff3df6`
+- **Timestamp (IST)**: `2026-12-31 13:04:33 IST`
+- **Commit Message**: `feat(practice): display one question at a time with immediate feedback`
+
+### Progression Summary
+Phase 17 prompt: interactive practice - display one question at a time with immediate answer feedback.
+Added AnswerOptionTile (with A/B/C badges and animated state) and PracticeFeedbackBanner widgets.
+Upgraded PracticeSessionScreen with live progress bar, score pill, AnimatedSwitcher transitions, and completion callback.
+Added interactive session widget test and updated README.md and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [269b9de] - 2026-12-31 13:03:18 IST
 
 - **Progression**: `2dedc6a` --> `505b40a` --> `269b9de`
