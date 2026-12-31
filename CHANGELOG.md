@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3f46095] - 2026-12-31 12:48:27 IST
+
+- **Progression**: `1c864b0` --> `f1ea15a` --> `3f46095`
+- **Old Commit Hash**: `1c864b0` (changelog commit: `f1ea15a`)
+- **New Commit Hash**: `3f46095`
+- **Timestamp (IST)**: `2026-12-31 12:48:27 IST`
+- **Commit Message**: `feat(guides): add Askora communication lessons with explanations, examples, and phrases`
+
+### Progression Summary
+Phase 10 prompt: communication guides - provide communication lessons with explanation, examples, and useful phrases.
+Added CommunicationLesson and LessonExample models in lib/models/.
+Created CommunicationLessonService with 8 offline English communication lessons mapped to all categories.
+Added LessonDetailScreen with copyable useful phrases, wired LearnScreen navigation, and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [1c864b0] - 2026-12-31 12:46:18 IST
 
 - **Progression**: `e2ae18f` --> `8dc67ac` --> `1c864b0`
