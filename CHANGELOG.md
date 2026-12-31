@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [269b9de] - 2026-12-31 13:03:18 IST
+
+- **Progression**: `2dedc6a` --> `505b40a` --> `269b9de`
+- **Old Commit Hash**: `2dedc6a` (changelog commit: `505b40a`)
+- **New Commit Hash**: `269b9de`
+- **Timestamp (IST)**: `2026-12-31 13:03:18 IST`
+- **Commit Message**: `feat(database): add 105 offline English questions with answers and explanations`
+
+### Progression Summary
+Phase 16 prompt: questions database - store at least 100 English learning questions with answers and explanations.
+Added 105 unique offline questions across 4 banks: Grammar (25), Prepositions (25), Questions (25), and Communication (30).
+Created QuestionsDatabase query helper and wired PracticeBankService to serve from the 105-question bank.
+Added database integrity tests in widget_test.dart and updated README.md and PROMPTS.md.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [2dedc6a] - 2026-12-31 13:00:28 IST
 
 - **Progression**: `c918044` --> `425679d` --> `2dedc6a`
