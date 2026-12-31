@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4ab553b] - 2026-12-31 13:11:01 IST
+
+- **Progression**: `17f9882` --> `88af51b` --> `4ab553b`
+- **Old Commit Hash**: `17f9882` (changelog commit: `88af51b`)
+- **New Commit Hash**: `4ab553b`
+- **Timestamp (IST)**: `2026-12-31 13:11:01 IST`
+- **Commit Message**: `feat(profile): add profile editing, theme settings, logout, and progress reset`
+
+### Progression Summary
+Phase 22 prompt: profile and settings - add profile editing, theme settings, logout and progress reset.
+Added UserAccount.copyWith, AuthService.updateProfileName, theme persistence in PreferencesService, and clear helpers in ProgressService and ChecklistService.
+Upgraded ProfileScreen with edit-name dialog, System/Light/Dark theme toggle, confirmed progress reset, and Sign Out button.
+Wired all settings into app.dart and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [17f9882] - 2026-12-31 13:09:42 IST
 
 - **Progression**: `18dad7b` --> `7050953` --> `17f9882`
