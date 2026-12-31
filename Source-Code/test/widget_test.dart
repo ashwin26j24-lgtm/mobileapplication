@@ -6,6 +6,7 @@ import 'package:askora/database/questions_database.dart';
 import 'package:askora/models/practice_session.dart';
 import 'package:askora/screens/learning_checklist_screen.dart';
 import 'package:askora/screens/practice_session_screen.dart';
+import 'package:askora/screens/saved_screen.dart';
 import 'package:askora/services/checklist_service.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
@@ -198,6 +199,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('1 of 14 items completed (saved offline)'), findsOneWidget);
+  });
+
+  testWidgets('SavedScreen displays bookmarked learning topics', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: SavedScreen(initialBookmarkedIds: {'grammar', 'writing'}),
+      ),
+    );
+
+    expect(find.text('Grammar Essentials'), findsOneWidget);
+    expect(find.text('Writing & Emails'), findsOneWidget);
+    expect(find.text('Listening Comprehension'), findsNothing);
   });
 
   testWidgets('Five navigation tabs switch screens', (tester) async {

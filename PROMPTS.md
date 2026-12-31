@@ -23,3 +23,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 16 | Phase 16 - questions database: store at least 100 English learning questions with answers and explanations | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 17 | Phase 17 - interactive practice: display one question at a time with immediate answer feedback | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 18 | Phase 18 - learning checklist: add interactive checklists to track completed lessons and activities | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 19 | Phase 19 - search and bookmarks: allow users to search learning materials and save favourite topics | Completed | See `CHANGELOG.md` for commit progression hashes |

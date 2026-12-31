@@ -5,17 +5,20 @@ import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 import 'lesson_detail_screen.dart';
+import 'saved_screen.dart';
 
-/// Learning materials tab organizing English topics into categories.
+/// Learning materials tab with search, level filter, and offline bookmarks.
 class LearnScreen extends StatefulWidget {
   const LearnScreen({
     super.key,
     this.categoryService = const LearningCategoryService(),
     this.lessonService = const CommunicationLessonService(),
+    this.bookmarkService = const BookmarkService(),
   });
 
   final LearningCategoryService categoryService;
   final CommunicationLessonService lessonService;
+  final BookmarkService bookmarkService;
 
   @override
   State<LearnScreen> createState() => _LearnScreenState();
@@ -23,8 +26,15 @@ class LearnScreen extends StatefulWidget {
 
 class _LearnScreenState extends State<LearnScreen> {
   final TextEditingController _searchController = TextEditingController();
+  final Set<String> _bookmarkedIds = {};
   String _query = '';
   String _selectedLevel = 'All';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadBookmarks();
+  }
 
   @override
   void dispose() {
@@ -32,27 +42,97 @@ class _LearnScreenState extends State<LearnScreen> {
     super.dispose();
   }
 
+  Future<void> _loadBookmarks() async {
+    final ids = await widget.bookmarkService.loadBookmarkedIds();
+    if (!mounted) return;
+    setState(() {
+      _bookmarkedIds
+        ..clear()
+        ..addAll(ids);
+    });
+  }
+
+  void _toggleBookmark(String id) {
+    setState(() {
+      if (_bookmarkedIds.contains(id)) {
+        _bookmarkedIds.remove(id);
+      } else {
+        _bookmarkedIds.add(id);
+      }
+    });
+    widget.bookmarkService.saveBookmarkedIds(_bookmarkedIds);
+  }
+
   void _openCategoryLesson(LearningCategory category) {
     final lesson = widget.lessonService.getByCategory(category.id);
     if (lesson == null) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => LessonDetailScreen(category: category, lesson: lesson),
+        builder: (_) => LessonDetailScreen(
+          category: category,
+          lesson: lesson,
+          initialBookmarked: _bookmarkedIds.contains(category.id),
+          onToggleBookmark: () => _toggleBookmark(category.id),
+        ),
       ),
     );
+  }
+
+  void _openBookmarks() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SavedScreen(
+          initialBookmarkedIds: Set<String>.from(_bookmarkedIds),
+          categoryService: widget.categoryService,
+          lessonService: widget.lessonService,
+          onToggleBookmark: _toggleBookmark,
+        ),
+      ),
+    );
+  }
+
+  List<LearningCategory> _filterCategories() {
+    final normalized = _query.trim().toLowerCase();
+    return widget.categoryService.getAll().where((category) {
+      final matchesLevel =
+          _selectedLevel == 'All' || category.levelLabel == _selectedLevel;
+      if (!matchesLevel) return false;
+      if (normalized.isEmpty) return true;
+
+      final matchesCategory = category.title.toLowerCase().contains(normalized) ||
+          category.subtitle.toLowerCase().contains(normalized) ||
+          category.keyTopics.any((t) => t.toLowerCase().contains(normalized));
+      if (matchesCategory) return true;
+
+      final lesson = widget.lessonService.getByCategory(category.id);
+      if (lesson == null) return false;
+      return lesson.title.toLowerCase().contains(normalized) ||
+          lesson.explanation.toLowerCase().contains(normalized) ||
+          lesson.usefulPhrases.any((p) => p.toLowerCase().contains(normalized));
+    }).toList();
   }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
-    final filtered = widget.categoryService.filter(
-      query: _query,
-      level: _selectedLevel,
-    );
+    final filtered = _filterCategories();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn')),
+      appBar: AppBar(
+        title: const Text('Learn'),
+        actions: [
+          IconButton(
+            tooltip: 'Saved bookmarks (${_bookmarkedIds.length})',
+            icon: Icon(
+              _bookmarkedIds.isNotEmpty
+                  ? Icons.bookmarks_rounded
+                  : Icons.bookmarks_outlined,
+            ),
+            onPressed: _openBookmarks,
+          ),
+        ],
+      ),
       body: ListView(
         padding: AppSpacing.screenPadding,
         children: [
@@ -88,7 +168,7 @@ class _LearnScreenState extends State<LearnScreen> {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${LearningCategoryService.categories.length} structured categories ready offline.',
+                        '${LearningCategoryService.categories.length} categories • ${_bookmarkedIds.length} bookmarked.',
                         style: TextStyle(
                           color: AppColors.white.withValues(alpha: 0.82),
                           fontSize: 13,
@@ -105,7 +185,7 @@ class _LearnScreenState extends State<LearnScreen> {
             controller: _searchController,
             onChanged: (value) => setState(() => _query = value),
             decoration: InputDecoration(
-              hintText: 'Search English categories or topics...',
+              hintText: 'Search categories, lessons, or phrases...',
               prefixIcon: const Icon(Icons.search_rounded),
               suffixIcon: _query.isNotEmpty
                   ? IconButton(
@@ -148,7 +228,7 @@ class _LearnScreenState extends State<LearnScreen> {
                     color: colors.onSurfaceVariant,
                   ),
                   const SizedBox(height: AppSpacing.sm),
-                  Text('No matching categories found', style: textTheme.titleSmall),
+                  Text('No matching materials found', style: textTheme.titleSmall),
                 ],
               ),
             )
@@ -158,6 +238,8 @@ class _LearnScreenState extends State<LearnScreen> {
                 padding: const EdgeInsets.only(bottom: 12),
                 child: LearningCategoryCard(
                   category: category,
+                  isBookmarked: _bookmarkedIds.contains(category.id),
+                  onToggleBookmark: () => _toggleBookmark(category.id),
                   onTap: () => _openCategoryLesson(category),
                 ),
               ),

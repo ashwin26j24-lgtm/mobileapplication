@@ -6,15 +6,37 @@ import '../theme/theme.dart';
 import '../widgets/widgets.dart';
 
 /// Displays an offline communication lesson with explanation, examples, and phrases.
-class LessonDetailScreen extends StatelessWidget {
+class LessonDetailScreen extends StatefulWidget {
   const LessonDetailScreen({
     super.key,
     required this.category,
     required this.lesson,
+    this.initialBookmarked = false,
+    this.onToggleBookmark,
   });
 
   final LearningCategory category;
   final CommunicationLesson lesson;
+  final bool initialBookmarked;
+  final VoidCallback? onToggleBookmark;
+
+  @override
+  State<LessonDetailScreen> createState() => _LessonDetailScreenState();
+}
+
+class _LessonDetailScreenState extends State<LessonDetailScreen> {
+  late bool _isBookmarked;
+
+  @override
+  void initState() {
+    super.initState();
+    _isBookmarked = widget.initialBookmarked;
+  }
+
+  void _handleToggleBookmark() {
+    setState(() => _isBookmarked = !_isBookmarked);
+    widget.onToggleBookmark?.call();
+  }
 
   void _copyPhrase(BuildContext context, String phrase) {
     Clipboard.setData(ClipboardData(text: phrase));
@@ -28,6 +50,8 @@ class LessonDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final category = widget.category;
+    final lesson = widget.lesson;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -36,7 +60,22 @@ class LessonDetailScreen extends StatelessWidget {
         : category.accentColor;
 
     return Scaffold(
-      appBar: AppBar(title: Text(category.title)),
+      appBar: AppBar(
+        title: Text(category.title),
+        actions: [
+          if (widget.onToggleBookmark != null)
+            IconButton(
+              tooltip: _isBookmarked ? 'Remove bookmark' : 'Save bookmark',
+              icon: Icon(
+                _isBookmarked
+                    ? Icons.bookmark_rounded
+                    : Icons.bookmark_border_rounded,
+                color: _isBookmarked ? accent : null,
+              ),
+              onPressed: _handleToggleBookmark,
+            ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
         children: [

@@ -9,10 +9,14 @@ class LearningCategoryCard extends StatelessWidget {
     super.key,
     required this.category,
     required this.onTap,
+    this.isBookmarked = false,
+    this.onToggleBookmark,
   });
 
   final LearningCategory category;
   final VoidCallback onTap;
+  final bool isBookmarked;
+  final VoidCallback? onToggleBookmark;
 
   @override
   Widget build(BuildContext context) {
@@ -98,7 +102,19 @@ class LearningCategoryCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
+              if (onToggleBookmark != null)
+                IconButton(
+                  tooltip: isBookmarked ? 'Remove bookmark' : 'Save bookmark',
+                  icon: Icon(
+                    isBookmarked
+                        ? Icons.bookmark_rounded
+                        : Icons.bookmark_border_rounded,
+                    color: isBookmarked ? accent : colors.onSurfaceVariant,
+                  ),
+                  onPressed: onToggleBookmark,
+                )
+              else
+                Icon(Icons.chevron_right_rounded, color: colors.onSurfaceVariant),
             ],
           ),
         ),
