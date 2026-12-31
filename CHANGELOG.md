@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2dedc6a] - 2026-12-31 13:00:28 IST
+
+- **Progression**: `c918044` --> `425679d` --> `2dedc6a`
+- **Old Commit Hash**: `c918044` (changelog commit: `425679d`)
+- **New Commit Hash**: `2dedc6a`
+- **Timestamp (IST)**: `2026-12-31 13:00:28 IST`
+- **Commit Message**: `feat(practice): add topic and difficulty selection before practice sessions`
+
+### Progression Summary
+Phase 15 prompt: practice selection - allow users to select topics and difficulty levels before starting practice.
+Added DifficultyLevel, PracticeTopicOption, PracticeQuestion, and PracticeConfig models.
+Created PracticeBankService with 12 tagged questions across topics and difficulties.
+Built PracticeSetupScreen and PracticeSessionScreen, wired into PracticeScreen, and updated tests and docs.
+
+### Keylogger Report
+No keylogger logs were read or committed for this phase.
+
+---
+
 ## [c918044] - 2026-12-31 12:58:15 IST
 
 - **Progression**: `5934673` --> `d7929d5` --> `c918044`
