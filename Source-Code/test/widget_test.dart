@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:askora/app.dart';
 import 'package:askora/database/questions_database.dart';
 import 'package:askora/models/practice_session.dart';
+import 'package:askora/screens/practice_session_screen.dart';
 import 'package:askora/services/communication_lesson_service.dart';
 import 'package:askora/services/learning_activity_service.dart';
 import 'package:askora/services/learning_category_service.dart';
@@ -146,6 +148,39 @@ void main() {
     await tester.tap(find.text('Quick Concept Read'));
     await tester.pumpAndSettle();
     expect(find.text('1/3'), findsOneWidget);
+  });
+
+  testWidgets(
+      'PracticeSessionScreen shows one question with immediate feedback',
+      (tester) async {
+    final questions = QuestionsDatabase.all.take(2).toList();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PracticeSessionScreen(
+          config: const PracticeConfig(
+            topicId: 'grammar',
+            difficulty: DifficultyLevel.beginner,
+            questionCount: 2,
+          ),
+          topicLabel: 'Grammar & Style',
+          questions: questions,
+        ),
+      ),
+    );
+
+    expect(find.text('Question 1 of 2'), findsOneWidget);
+    expect(find.text(questions.first.prompt), findsOneWidget);
+
+    final correctText = questions.first.options[questions.first.correctIndex];
+    await tester.tap(find.text(correctText));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Correct Answer!'), findsOneWidget);
+    expect(find.text('Score: 1'), findsOneWidget);
+
+    await tester.tap(find.text('Next Question'));
+    await tester.pumpAndSettle();
+    expect(find.text('Question 2 of 2'), findsOneWidget);
   });
 
   testWidgets('Five navigation tabs switch screens', (tester) async {
