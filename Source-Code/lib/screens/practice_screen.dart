@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../services/services.dart';
 import '../theme/theme.dart';
 import '../widgets/widgets.dart';
+import 'learning_activities_screen.dart';
 import 'preposition_practice_screen.dart';
 import 'question_formation_screen.dart';
 import 'telephone_conversations_screen.dart';
@@ -213,6 +214,60 @@ class PracticeScreen extends StatelessWidget {
                           const SizedBox(height: 3),
                           Text(
                             '${PrepositionService.groups.length} rule groups and ${PrepositionService.exercises.length} fill-in-the-blank drills.',
+                            style: textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const LearningActivitiesScreen(),
+                  ),
+                );
+              },
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: colors.secondaryContainer,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(
+                        Icons.extension_outlined,
+                        color: colors.secondary,
+                        size: 26,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Learning Activities',
+                            style: textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            'Fill-in-the-blanks, multiple choice, matching, and sentence correction.',
                             style: textTheme.bodySmall,
                           ),
                         ],

@@ -18,3 +18,4 @@ Workflow: **2 commits per step** (primary feature/setup commit + `docs(changelog
 | 11 | Phase 11 - telephone conversations: add practical telephone conversation examples and interactive practice | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 12 | Phase 12 - question formation: teach users how to form English questions with examples and exercises | Completed | See `CHANGELOG.md` for commit progression hashes |
 | 13 | Phase 13 - preposition practice: explain prepositions with examples and interactive practice | Completed | See `CHANGELOG.md` for commit progression hashes |
+| 14 | Phase 14 - learning activities: add fill-in-the-blanks, multiple choice, matching, and sentence correction activities | Completed | See `CHANGELOG.md` for commit progression hashes |

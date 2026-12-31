@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:askora/app.dart';
 import 'package:askora/services/communication_lesson_service.dart';
+import 'package:askora/services/learning_activity_service.dart';
 import 'package:askora/services/learning_category_service.dart';
 import 'package:askora/services/phone_scenario_service.dart';
 import 'package:askora/services/preposition_service.dart';
@@ -9,6 +10,13 @@ import 'package:askora/services/question_formation_service.dart';
 import 'package:askora/widgets/askora_logo.dart';
 
 void main() {
+  test('LearningActivityService provides all four activity banks and matcher', () {
+    expect(LearningActivityService.fillBlanks.length, 4);
+    expect(LearningActivityService.multipleChoice.length, 4);
+    expect(LearningActivityService.matchPairs.length, 4);
+    expect(LearningActivityService.sentenceCorrections.length, 4);
+    expect(LearningActivityService.matchesAnswer(' Goes! ', 'goes'), isTrue);
+  });
   test('PrepositionService exposes rule groups and exercises', () {
     const service = PrepositionService();
     expect(service.getGroups().length, 4);
@@ -132,6 +140,7 @@ void main() {
     expect(find.text('Telephone Conversations'), findsOneWidget);
     expect(find.text('Question Formation'), findsOneWidget);
     expect(find.text('Preposition Practice'), findsOneWidget);
+    expect(find.text('Learning Activities'), findsOneWidget);
 
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
